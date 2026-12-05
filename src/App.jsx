@@ -253,7 +253,12 @@ function Agenda() {
             ))}
           </List>
         ) : (
-          <Text color="secondary">Er staan nu geen optredens gepland. Volg me op Instagram voor nieuwe data.</Text>
+          <VStack gap={4}>
+            <Text color="secondary">Nog niets gepland. Jouw fuif, bar of feest kan de volgende op het lijstje zijn.</Text>
+            <HStack>
+              <Button label="Zet jouw feest op het lijstje" variant="primary" href="#boekingen" />
+            </HStack>
+          </VStack>
         )}
       </VStack>
       <VStack gap={2}>
