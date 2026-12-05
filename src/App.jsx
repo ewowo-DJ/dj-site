@@ -9,7 +9,7 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Section} from '@astryxdesign/core/Section';
 import {Lightbox} from '@astryxdesign/core/Lightbox';
-import {dj, mixes, optredens, fotos, boekingen, socials} from './content';
+import {dj, mixes, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover'};
 const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden'};
@@ -48,21 +48,6 @@ function Optredens() {
   const komend = optredens
     .filter((o) => o.datum >= vandaag)
     .sort((a, b) => a.datum.localeCompare(b.datum));
-  const eerder = optredens
-    .filter((o) => o.datum < vandaag)
-    .sort((a, b) => b.datum.localeCompare(a.datum));
-
-  const rij = (o, isKomend) => (
-    <ListItem
-      key={`${o.datum}-${o.locatie}`}
-      label={`${o.locatie} · ${o.stad}`}
-      description={formatDatum(o.datum)}
-      href={isKomend && o.ticketUrl ? o.ticketUrl : undefined}
-      target={o.ticketUrl ? '_blank' : undefined}
-      rel={o.ticketUrl ? 'noopener noreferrer' : undefined}
-      endContent={isKomend && o.ticketUrl ? <Text color="accent">Tickets</Text> : undefined}
-    />
-  );
 
   return (
     <VStack gap={6}>
@@ -71,19 +56,40 @@ function Optredens() {
         <Heading level={3}>Komende optredens</Heading>
         {komend.length > 0 ? (
           <List hasDividers edge="flush">
-            {komend.map((o) => rij(o, true))}
+            {komend.map((o) => (
+              <ListItem
+                key={`${o.datum}-${o.locatie}`}
+                label={`${o.locatie} · ${o.stad}`}
+                description={formatDatum(o.datum)}
+                href={o.ticketUrl || undefined}
+                target={o.ticketUrl ? '_blank' : undefined}
+                rel={o.ticketUrl ? 'noopener noreferrer' : undefined}
+                endContent={o.ticketUrl ? <Text color="accent">Tickets</Text> : undefined}
+              />
+            ))}
           </List>
         ) : (
           <Text color="secondary">
-            Er staan nu geen optredens gepland. Volg me op de socials voor nieuwe data.
+            Er staan nu geen optredens gepland. Volg me op Instagram voor nieuwe data.
           </Text>
         )}
       </VStack>
-      {eerder.length > 0 && (
+      {ervaring.length > 0 && (
         <VStack gap={2}>
-          <Heading level={3}>Eerder</Heading>
+          <Heading level={3}>Ervaring</Heading>
           <List hasDividers edge="flush">
-            {eerder.map((o) => rij(o, false))}
+            {ervaring.map((e) => (
+              <ListItem
+                key={`${e.jaar}-${e.titel}`}
+                label={e.titel}
+                description={String(e.jaar)}
+                endContent={
+                  e.notitie ? (
+                    <Badge label={e.notitie} variant={e.notitie === 'Winnaar' ? 'yellow' : 'neutral'} />
+                  ) : undefined
+                }
+              />
+            ))}
           </List>
         </VStack>
       )}
@@ -115,6 +121,9 @@ function Fotos() {
           </button>
         ))}
       </Grid>
+      <Text type="supporting" color="secondary">
+        {fotograaf}
+      </Text>
       <Lightbox
         isOpen={isOpen}
         onOpenChange={setIsOpen}
@@ -176,6 +185,7 @@ export default function App() {
                 </AspectRatio>
                 <VStack gap={4}>
                   <SectieKop id="over-mij" titel="Over mij" tekst={dj.intro} />
+                  <Text color="secondary">{dj.echteNaam}</Text>
                   {dj.bio.map((alinea) => (
                     <Text key={alinea} as="p" display="block">
                       {alinea}
@@ -184,6 +194,9 @@ export default function App() {
                   <HStack gap={2} wrap="wrap">
                     {dj.genres.map((g) => (
                       <Badge key={g} label={g} variant="purple" />
+                    ))}
+                    {dj.kenmerken.map((k) => (
+                      <Badge key={k} label={k} variant="neutral" />
                     ))}
                   </HStack>
                 </VStack>

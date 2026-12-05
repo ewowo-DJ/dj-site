@@ -1,62 +1,77 @@
 // Alle tekst, links en foto's van de site staan hier.
 // Pas dit bestand aan; de pagina's hoeven niet te veranderen.
-// Foto's: zet je eigen bestanden in public/fotos/ en wijzig de bestandsnamen hieronder.
 
-const foto = (naam) => `${import.meta.env.BASE_URL}fotos/${naam}`;
+// Foto's staan op je Cloudinary-account (dezelfde als op djcollectief.be).
+// cl() vraagt een verkleinde, snel ladende versie op.
+const cl = (pad, breedte = 1600) =>
+  `https://res.cloudinary.com/devasysdf/image/upload/w_${breedte},q_auto,f_auto/${pad}`;
+
+export const fotograaf = 'Foto’s Zomerbar 2026: © Mauro Smismans';
 
 export const dj = {
-  naam: 'DJ NAAM',
-  slogan: 'House, techno en alles daartussen',
+  naam: 'EWOWO',
+  echteNaam: 'Ewoud Van Biesen',
+  slogan: 'Drum & bass · Garage · Commercieel',
   intro:
-    'Een korte zin over wie je bent en wat voor sfeer je neerzet. Pas deze tekst aan in src/content.js.',
-  heroFoto: {src: foto('hero.svg'), alt: 'DJ NAAM achter de decks'},
-  portret: {src: foto('portret.svg'), alt: 'Portretfoto van DJ NAAM'},
-  genres: ['House', 'Tech house', 'Techno'],
+    'Veelzijdig DJ met een scherp gevoel voor energie. Van drum & bass tot garage en catchy commerciële bangers, ewowo fixt het wel.',
+  heroFoto: {
+    src: cl('v1783340354/11_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_yiren0.jpg', 2000),
+    alt: 'EWOWO draait op Zomerbar 2026',
+  },
+  portret: {
+    src: cl('v1783339134/7_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_ghg7w9.jpg', 1000),
+    alt: 'Portret van EWOWO achter de decks',
+  },
+  genres: ['Drum & bass', 'Garage', 'Commercieel'],
+  kenmerken: ['Energy', 'Vibes', 'Allrounder'],
   bio: [
-    'Vertel hier je verhaal: hoe je begonnen bent, waar je draait en wat je sets uniek maakt.',
-    'Een tweede alinea voor hoogtepunten: clubs, festivals, residenties of radioshows.',
+    'Winnaar van de Zomerbar Chiro DJ-contest 2026 en finalist van Roozekes DnB. Of het nu een fuif, een bar of een contest is: de dansvloer blijft vol.',
   ],
 };
 
-// Mixes: zet bij embedUrl de "embed"-link van SoundCloud of Mixcloud
-// (Delen → Insluiten → kopieer de src uit de iframe-code). Leeg laten = alleen een link.
+// Mixes: embedUrl toont de SoundCloud-speler op de pagina.
+// Voor één specifieke mix: vervang de url in embedUrl door de link van die track.
+const soundcloud = 'https://soundcloud.com/user-390911959';
 export const mixes = [
   {
-    titel: 'Zomermix 2026',
-    omschrijving: '60 minuten deep en melodic house',
-    url: 'https://soundcloud.com/',
-    embedUrl: '',
-  },
-  {
-    titel: 'Live @ Clubnaam',
-    omschrijving: 'Opname van een complete clubset',
-    url: 'https://www.mixcloud.com/',
-    embedUrl: '',
+    titel: 'EWOWO op SoundCloud',
+    omschrijving: 'Mijn laatste mixes en sets',
+    url: soundcloud,
+    embedUrl: `https://w.soundcloud.com/player/?url=${encodeURIComponent(soundcloud)}&color=%23ffffff&auto_play=false&show_comments=false&visual=false`,
   },
 ];
 
-// Optredens: datum als JJJJ-MM-DD. Komend en eerder wordt automatisch gesplitst.
-export const optredens = [
-  {datum: '2027-01-17', locatie: 'Clubnaam', stad: 'Amsterdam', ticketUrl: ''},
-  {datum: '2027-02-28', locatie: 'Festivalnaam', stad: 'Utrecht', ticketUrl: ''},
-  {datum: '2026-10-12', locatie: 'Barnaam', stad: 'Rotterdam', ticketUrl: ''},
+// Komende optredens: datum als JJJJ-MM-DD. Voorbije data verdwijnen vanzelf uit deze lijst.
+export const optredens = [];
+
+// Ervaring: eerdere optredens en prijzen, nieuwste eerst.
+export const ervaring = [
+  {jaar: 2026, titel: 'Zomerbar Chiro DJ-contest', notitie: 'Winnaar'},
+  {jaar: 2026, titel: 'Scouts en Gidsen'},
+  {jaar: 2026, titel: 'Roozekes DnB', notitie: 'Finalist'},
+  {jaar: 2025, titel: 'Scouts en Gidsen'},
+  {jaar: 2025, titel: 'Fonteinbar Scouts Lebbeke'},
+  {jaar: 2025, titel: 'Districtsfuif District Land van Aymon'},
 ];
 
-export const fotos = [1, 2, 3, 4, 5, 6].map((n) => ({
-  src: foto(`foto-${n}.svg`),
-  alt: `Sfeerfoto ${n}`,
-}));
+export const fotos = [
+  {src: cl('v1783339437/2_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_mc1ugy.jpg'), alt: 'EWOWO op Zomerbar 2026'},
+  {src: cl('v1783339195/dsdsdsdsds_ugyrlr.png'), alt: 'EWOWO achter de draaitafels'},
+  {src: cl('v1783340356/E0-2IFvN_prxpgp.jpg'), alt: 'Sfeerbeeld van een set'},
+  {src: cl('v1783340355/JqwQiMGD_gz0off.jpg'), alt: 'EWOWO tijdens een optreden'},
+  {src: cl('v1783340364/ODZ7RdLi_srdvkb.jpg'), alt: 'Publiek tijdens een set van EWOWO'},
+  {src: cl('v1783340394/303d5b02-0bd1-4c23-8700-740a8dc6d8ae_z3dene.jpg'), alt: 'EWOWO in actie'},
+  {src: cl('v1783340561/w_jqW4nM_dahict.jpg'), alt: 'Sfeerfoto van een optreden'},
+];
 
 export const boekingen = {
-  email: 'boekingen@voorbeeld.nl',
-  tekst: 'Voor clubs, festivals, bedrijfsfeesten en bruiloften. Stuur een mailtje met datum, locatie en soort event.',
+  email: 'ewowo@outlook.be',
+  tekst: 'Voor fuiven, bars, feesten en evenementen. Fee op aanvraag: stuur een mailtje met datum, locatie en soort event.',
 };
 
 // Laat een url leeg om die social weg te laten.
 export const socials = [
-  {naam: 'Instagram', handle: '@djnaam', url: 'https://instagram.com/'},
-  {naam: 'TikTok', handle: '@djnaam', url: 'https://tiktok.com/'},
-  {naam: 'SoundCloud', handle: 'djnaam', url: 'https://soundcloud.com/'},
-  {naam: 'Mixcloud', handle: 'djnaam', url: 'https://www.mixcloud.com/'},
-  {naam: 'Spotify', handle: '', url: ''},
+  {naam: 'Instagram', handle: '@_ewowo_', url: 'https://www.instagram.com/_ewowo_/'},
+  {naam: 'SoundCloud', handle: 'EWOWO', url: soundcloud},
+  {naam: 'DJ Collectief', handle: 'djcollectief.be', url: 'https://djcollectief.be/'},
 ];
