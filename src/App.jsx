@@ -225,7 +225,7 @@ function OverMij() {
 }
 
 function Agenda() {
-  // De cursorrij: in rust staat de overwinning in het oranje, onder de muis de rij waar je over hovert.
+  // De cursorrij: alleen de rij onder de muis kleurt oranje.
   const [hover, setHover] = useState(null);
   const komend = optredens
     .filter((o) => o.datum >= vandaag)
@@ -262,7 +262,7 @@ function Agenda() {
           {ervaring.map((e, i) => (
             <ListItem
               key={`${e.jaar}-${e.titel}`}
-              isSelected={hover === null ? e.notitie === 'Winnaar' : hover === i}
+              isSelected={hover === i}
               onMouseEnter={() => setHover(i)}
               startContent={<Text type="figure">{String(e.jaar)}</Text>}
               label={
