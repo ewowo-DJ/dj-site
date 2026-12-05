@@ -21,9 +21,9 @@ export const dj = {
     positie: '50% 45%',
   },
   portret: {
-    src: cl('v1783340354/11_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_yiren0.jpg', 1200),
-    alt: 'EWOWO draait op Zomerbar 2026',
-    positie: '50% 50%',
+    src: cl('v1783339437/2_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_mc1ugy.jpg', 1200),
+    alt: 'EWOWO aan de draaitafels, met lichtstrepen door een lange belichting',
+    positie: '50% 35%',
   },
   genres: ['Drum & bass', 'Garage', 'Commercieel'],
   kenmerken: ['Energy', 'Vibes', 'Allrounder'],
@@ -58,7 +58,7 @@ export const ervaring = [
 ];
 
 export const fotos = [
-  {src: cl('v1783339437/2_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_mc1ugy.jpg'), alt: 'EWOWO op Zomerbar 2026'},
+  {src: cl('v1783340354/11_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_yiren0.jpg'), alt: 'EWOWO draait op Zomerbar 2026 in groen licht'},
   {src: cl('v1783339195/dsdsdsdsds_ugyrlr.png'), alt: 'EWOWO achter de draaitafels'},
   {src: cl('v1783340356/E0-2IFvN_prxpgp.jpg'), alt: 'Sfeerbeeld van een set'},
   {src: cl('v1783340355/JqwQiMGD_gz0off.jpg'), alt: 'EWOWO tijdens een optreden'},
