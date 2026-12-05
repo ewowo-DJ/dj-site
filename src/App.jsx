@@ -11,7 +11,7 @@ import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Section} from '@astryxdesign/core/Section';
 import {Lightbox} from '@astryxdesign/core/Lightbox';
 import Mengpaneel from './Mengpaneel';
-import {dj, logo, mixes, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
+import {dj, logo, mixes, soundcloudProfiel, instagram, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
 const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden', border: '2px solid var(--color-border)'};
@@ -27,7 +27,9 @@ const tileButton = {
   display: 'block',
   borderRadius: 'var(--radius-page)',
 };
-const embed = {width: '100%', height: '24rem', border: 0, borderRadius: 'var(--radius-page)', display: 'block'};
+const embed = {width: '100%', height: '10.5rem', border: 0, borderRadius: 'var(--radius-page)', display: 'block'};
+// Instagram-embeds hebben een vaste breedte nodig (minstens 326px).
+const instaPost = {width: '20.5rem', height: '33rem', border: '2px solid var(--color-border)', borderRadius: 'var(--radius-page)', display: 'block', flexShrink: 0, background: 'var(--color-background-card)'};
 // De hero: foto en tekst in één cel, de tekst onderaan op een donkere scrim.
 const stack = {gridArea: '1 / 1'};
 const heroGrid = {height: 'min(calc(100dvh - 4.5rem), 54rem)', minHeight: '34rem', gridTemplateRows: 'minmax(0, 1fr)', overflow: 'clip'};
@@ -125,31 +127,70 @@ function Mixes() {
   return (
     <VStack gap={6} className="reveal">
       <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
-      <VStack gap={4}>
-        <Heading level={2} id="mixes">
-          Mixes
-        </Heading>
-        <Text type="large" color="secondary">
-          Luister terug wat ik onlangs gedraaid heb.
-        </Text>
-        <HStack gap={2} wrap="wrap">
-          {dj.genres.map((g) => (
-            <Badge key={g} label={g} variant="orange" />
-          ))}
-        </HStack>
-        {mixes.map((m) => (
-          <HStack key={m.titel}>
-            <Button label={m.titel} variant="secondary" href={m.url} target="_blank" />
+        <VStack gap={4}>
+          <Heading level={2} id="mixes">
+            Mixes
+          </Heading>
+          <Text type="large" color="secondary">
+            Luister terug wat ik onlangs gedraaid heb.
+          </Text>
+          <HStack gap={2} wrap="wrap">
+            {dj.genres.map((g) => (
+              <Badge key={g} label={g} variant="orange" />
+            ))}
           </HStack>
+          <HStack>
+            <Button label="Alles op SoundCloud" variant="secondary" href={soundcloudProfiel} target="_blank" />
+          </HStack>
+        </VStack>
+        <Mengpaneel />
+      </Grid>
+      <VStack gap={8}>
+        {mixes.map((m) => (
+          <VStack key={m.url} gap={3}>
+            <HStack gap={4} align="center" wrap="wrap">
+              <Text type="figure">{String(m.jaar)}</Text>
+              <VStack gap={1}>
+                <Heading level={3}>{m.titel}</Heading>
+                {m.omschrijving ? <Text color="secondary">{m.omschrijving}</Text> : null}
+              </VStack>
+              {m.genre ? <Badge label={m.genre} variant="orange" /> : null}
+            </HStack>
+            <iframe title={`${m.titel}, SoundCloud-speler`} src={m.embedUrl} style={embed} loading="lazy" allow="autoplay" />
+          </VStack>
         ))}
       </VStack>
-      <Mengpaneel />
-      </Grid>
-      {mixes
-        .filter((m) => m.embedUrl)
-        .map((m) => (
-          <iframe key={m.titel} title={m.titel} src={m.embedUrl} style={embed} loading="lazy" allow="autoplay" />
+    </VStack>
+  );
+}
+
+function Instagram() {
+  return (
+    <VStack gap={5} className="reveal">
+      <HStack gap={4} justify="between" align="end" wrap="wrap">
+        <VStack gap={2}>
+          <Heading level={2} id="instagram">
+            Instagram
+          </Heading>
+          <Text type="large" color="secondary">
+            Nieuwe data en sfeerbeelden komen eerst hier.
+          </Text>
+        </VStack>
+        <Button label={`Volg ${instagram.handle}`} variant="primary" href={instagram.profiel} target="_blank" />
+      </HStack>
+      {/* Een rij die je opzij kunt scrollen of swipen; elke post is Instagrams eigen embed. */}
+      <HStack gap={3} paddingBlockEnd={3} style={{overflowX: 'auto', scrollSnapType: 'x mandatory'}}>
+        {instagram.posts.map((code) => (
+          <iframe
+            key={code}
+            title={`Instagram-post ${code}`}
+            src={`https://www.instagram.com/p/${code}/embed/`}
+            style={{...instaPost, scrollSnapAlign: 'start'}}
+            loading="lazy"
+            scrolling="no"
+          />
         ))}
+      </HStack>
     </VStack>
   );
 }
@@ -365,6 +406,7 @@ export default function App() {
               <OverMij />
               <Agenda />
               <Fotos />
+              <Instagram />
             </VStack>
           </VStack>
           <Boekingen />

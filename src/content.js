@@ -35,17 +35,29 @@ export const dj = {
   ],
 };
 
-// Mixes: embedUrl toont de SoundCloud-speler op de pagina.
-// Voor één specifieke mix: vervang de url in embedUrl door de link van die track.
+// Mixes: elke set krijgt een eigen speler op de pagina, nieuwste eerst.
+// Een nieuwe mix toevoegen: plak de link van de track in url, vul titel, jaar en (optioneel) genre en omschrijving in.
 const soundcloud = 'https://soundcloud.com/user-390911959';
+export const soundcloudProfiel = soundcloud;
+const speler = (url) =>
+  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false`;
 export const mixes = [
   {
-    titel: 'EWOWO op SoundCloud',
-    omschrijving: 'Mijn laatste mixes en sets',
-    url: soundcloud,
-    embedUrl: `https://w.soundcloud.com/player/?url=${encodeURIComponent(soundcloud)}&color=%23ffffff&auto_play=false&show_comments=false&visual=false`,
+    titel: 'Beetleback-academy contest',
+    jaar: 2026,
+    genre: '',
+    omschrijving: 'Mijn set voor de Beetleback-academy contest.',
+    url: `${soundcloud}/beetleback-academy-contest`,
   },
-];
+].map((m) => ({...m, embedUrl: speler(m.url)}));
+
+// Instagram: de posts die in de strip staan, nieuwste eerst.
+// Een post toevoegen: open hem op Instagram, kopieer de code uit de link (instagram.com/p/<code>/) en zet hem vooraan.
+export const instagram = {
+  profiel: 'https://www.instagram.com/_ewowo_/',
+  handle: '@_ewowo_',
+  posts: ['DepZZ4XILkr', 'DeehVjVoWko', 'Dai2VmdjKNl', 'DZ71Syygvi-', 'DWqqJ3JjA8e', 'DJgl8vcCkyA'],
+};
 
 // Komende optredens: datum als JJJJ-MM-DD. Voorbije data verdwijnen vanzelf uit deze lijst.
 export const optredens = [];
