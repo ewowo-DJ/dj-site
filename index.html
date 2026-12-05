@@ -12,6 +12,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a DJ page argues little; let the name and the photo carry the first screen instead of a tagline */
 /* Hallmark · hero-review: fix · 5 findings · 3 resolved, 1 unresolved (owner kept the photo's own light), 1 declined (Floor 13) · finish-review: subagent · 7 findings · 6 resolved, 1 noted (section heads, owner's copy) · gap: none */
 /* Hallmark · dropped {`mailto:${boekingen.email}`} · the band's button uses the shared mailto constant, same address */
+/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts (F8 WARN kept: the owner asked for scroll motion) · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
 /* Hallmark · note · colours and faces live in the Astryx theme (src/theme.js), the project's declared theme block; photographs stay untinted because the user picked them for their own light */
       html, body { overflow-x: clip; }
       .tile:focus-visible { outline: 3px solid var(--focus-outline-color); outline-offset: 3px; transition: none; }
@@ -19,6 +20,33 @@
       .tile:disabled { cursor: not-allowed; opacity: 0.5; }
       @media (prefers-reduced-motion: reduce) { .tile:active { translate: none; } }
       @media (max-width: 40rem) { .nav-link { display: none; } }
+
+      /* Beweging. Alleen transform en opacity; zonder scroll-timeline-ondersteuning of met reduced motion staat alles gewoon stil en zichtbaar. */
+      /* Hover: foto's komen naar je toe met de harde acid-schaduw, het logo in de nav splitst verder. */
+      .tile > * { transition: box-shadow 0s steps(1); }
+      .tile img { transition: scale var(--duration-medium) var(--ease-move); }
+      .logo-link img { transition: translate var(--duration-fast) var(--ease-move); }
+      @media (hover: hover) {
+        .tile { transition: translate var(--duration-fast) var(--ease-move); }
+        .tile:hover { translate: -3px -3px; }
+        .tile:hover > * { box-shadow: var(--shadow-low); }
+        .tile:hover img { scale: 1.06; }
+        .logo-link:hover img { translate: 0 -2px; filter: drop-shadow(-2px 0 0 var(--color-crt-r)) drop-shadow(2px 0 0 var(--color-crt-c)); }
+      }
+      /* Scroll: één reveal per blok, en de hero-foto zoomt traag mee terwijl je wegscrollt (op vraag van de eigenaar: scrollbeweging). */
+      @keyframes ewowo-reveal { from { opacity: 0; translate: 0 3rem; } to { opacity: 1; translate: 0 0; } }
+      @keyframes ewowo-drift { to { scale: 1.12; translate: 0 8%; } }
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .reveal { animation: ewowo-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+          .hero-photo { animation: ewowo-drift linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tile, .tile img, .logo-link img { transition: none; }
+        .tile:hover, .logo-link:hover img { translate: none; }
+        .tile:hover img { scale: none; }
+      }
     </style>
   </head>
   <body>

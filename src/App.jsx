@@ -9,6 +9,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Section} from '@astryxdesign/core/Section';
 import {Lightbox} from '@astryxdesign/core/Lightbox';
+import Mengpaneel from './Mengpaneel';
 import {dj, logo, mixes, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
@@ -47,7 +48,7 @@ const navItems = [
 function Nav() {
   return (
     <HStack gap={3} justify="between" align="center" wrap="wrap" paddingBlock={3} style={container}>
-      <a href="#top" aria-label={`${dj.naam}, naar boven`}>
+      <a href="#top" className="logo-link" aria-label={`${dj.naam}, naar boven`}>
         <img src={logo.src} alt={logo.alt} style={navLogo} width={120} height={28} />
       </a>
       <HStack gap={1} align="center" wrap="wrap">
@@ -68,6 +69,7 @@ function Hero() {
           src={dj.heroFoto.src}
           alt={dj.heroFoto.alt}
           fetchPriority="high"
+          className="hero-photo"
           style={{...fill, ...stack, minHeight: 0, objectPosition: dj.heroFoto.positie}}
         />
         <VStack gap={5} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={8} style={heroScrim}>
@@ -91,7 +93,8 @@ function Hero() {
 
 function Mixes() {
   return (
-    <VStack gap={6}>
+    <VStack gap={6} className="reveal">
+      <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
       <VStack gap={4}>
         <Heading level={2} id="mixes">
           Mixes
@@ -110,6 +113,8 @@ function Mixes() {
           </HStack>
         ))}
       </VStack>
+      <Mengpaneel />
+      </Grid>
       {mixes
         .filter((m) => m.embedUrl)
         .map((m) => (
@@ -121,7 +126,7 @@ function Mixes() {
 
 function OverMij() {
   return (
-    <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
+    <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center" className="reveal">
       <AspectRatio ratio={4 / 5} style={frame}>
         <img src={dj.portret.src} alt={dj.portret.alt} style={{...fill, objectPosition: dj.portret.positie}} />
       </AspectRatio>
@@ -154,7 +159,7 @@ function Agenda() {
     .sort((a, b) => a.datum.localeCompare(b.datum));
 
   return (
-    <VStack gap={6}>
+    <VStack gap={6} className="reveal">
       <Heading level={2} id="agenda">
         Agenda
       </Heading>
@@ -209,7 +214,7 @@ function Fotos() {
   const [index, setIndex] = useState(0);
 
   return (
-    <VStack gap={5}>
+    <VStack gap={5} className="reveal">
       <Heading level={2} id="fotos">
         Foto&apos;s
       </Heading>
@@ -260,7 +265,7 @@ function Fotos() {
 function Boekingen() {
   return (
     <Section variant="ember" paddingBlock={10} paddingInline={6}>
-      <VStack gap={5} style={container}>
+      <VStack gap={5} style={container} className="reveal">
         <Heading level={2} id="boekingen" type="display-2" style={{textShadow: 'none'}}>
           Boekingen
         </Heading>
