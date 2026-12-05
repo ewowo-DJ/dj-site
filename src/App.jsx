@@ -174,14 +174,22 @@ export default function App() {
               </VStack>
               <Section variant="transparent" padding={0}>
                 <AspectRatio ratio={16 / 9} style={frame}>
-                  <img src={dj.heroFoto.src} alt={dj.heroFoto.alt} style={fill} />
+                  <img
+                    src={dj.heroFoto.src}
+                    alt={dj.heroFoto.alt}
+                    style={{...fill, objectPosition: dj.heroFoto.positie}}
+                  />
                 </AspectRatio>
               </Section>
 
               {/* Over mij */}
               <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
                 <AspectRatio ratio={4 / 5} style={frame}>
-                  <img src={dj.portret.src} alt={dj.portret.alt} style={fill} />
+                  <img
+                    src={dj.portret.src}
+                    alt={dj.portret.alt}
+                    style={{...fill, objectPosition: dj.portret.positie}}
+                  />
                 </AspectRatio>
                 <VStack gap={4}>
                   <SectieKop id="over-mij" titel="Over mij" tekst={dj.intro} />

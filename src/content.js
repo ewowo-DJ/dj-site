@@ -14,13 +14,16 @@ export const dj = {
   slogan: 'Drum & bass · Garage · Commercieel',
   intro:
     'Veelzijdig DJ met een scherp gevoel voor energie. Van drum & bass tot garage en catchy commerciële bangers, ewowo fixt het wel.',
+  // positie: welk deel van de foto zichtbaar blijft als hij wordt bijgesneden (links/boven = 0%).
   heroFoto: {
-    src: cl('v1783340354/11_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_yiren0.jpg', 2000),
-    alt: 'EWOWO draait op Zomerbar 2026',
+    src: cl('v1783339134/7_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_ghg7w9.jpg', 2000),
+    alt: 'EWOWO achter de decks in paars licht, met publiek op de voorgrond',
+    positie: '50% 45%',
   },
   portret: {
-    src: cl('v1783339134/7_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_ghg7w9.jpg', 1000),
-    alt: 'Portret van EWOWO achter de decks',
+    src: cl('v1783340354/11_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_yiren0.jpg', 1200),
+    alt: 'EWOWO draait op Zomerbar 2026',
+    positie: '50% 50%',
   },
   genres: ['Drum & bass', 'Garage', 'Commercieel'],
   kenmerken: ['Energy', 'Vibes', 'Allrounder'],
