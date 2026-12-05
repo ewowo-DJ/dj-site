@@ -93,7 +93,9 @@ function Hero() {
 }
 
 // Twee genrebanden die tegen elkaar in schuiven terwijl je scrolt. Puur sfeer: verborgen voor schermlezers.
-const bandTekst = Array(4).fill(dj.genres.join(' / ')).join(' / ') + ' /';
+// Twee gelijke helften, zodat de lus naadloos doorloopt (-50% = één helft).
+const bandHelft = Array(4).fill(dj.genres.join(' / ')).join(' / ') + ' / ';
+const bandTekst = bandHelft + bandHelft;
 
 function Banden() {
   return (

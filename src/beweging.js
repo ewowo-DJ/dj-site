@@ -37,7 +37,7 @@ export function startBeweging() {
     document.querySelectorAll('.band').forEach((el) => {
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (h - r.top) / (h + r.height)));
-      const t = el.classList.contains('band-r') ? -30 * (1 - p) : -30 * p;
+      const t = el.classList.contains('band-r') ? -20 * (1 - p) : -20 * p;
       el.style.translate = `${t}% 0`;
     });
   };

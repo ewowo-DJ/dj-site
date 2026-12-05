@@ -12,7 +12,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a DJ page argues little; let the name and the photo carry the first screen instead of a tagline */
 /* Hallmark · hero-review: fix · 5 findings · 3 resolved, 1 unresolved (owner kept the photo's own light), 1 declined (Floor 13) · finish-review: subagent · 7 findings · 6 resolved, 1 noted (section heads, owner's copy) · gap: none */
 /* Hallmark · dropped {`mailto:${boekingen.email}`} · the band's button uses the shared mailto constant, same address */
-/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts, hero text lifts away, two genre bands slide against each other (F8 WARN kept: the owner asked twice for scroll motion) · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
+/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts, hero text lifts away, two genre bands run slowly in opposite directions and slide further on scroll (F8 WARN kept: the owner asked twice for scroll motion) · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
 /* Hallmark · note · colours and faces live in the Astryx theme (src/theme.js), the project's declared theme block; photographs stay untinted because the user picked them for their own light */
       html, body { overflow-x: clip; }
       .tile:focus-visible { outline: 3px solid var(--focus-outline-color); outline-offset: 3px; transition: none; }
@@ -39,16 +39,22 @@
       @keyframes ewowo-reveal { from { opacity: 0; translate: 0 5rem; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
       @keyframes ewowo-drift { to { scale: 1.18; translate: 0 10%; } }
       @keyframes ewowo-lift { to { translate: 0 -45%; opacity: 0; } }
-      @keyframes ewowo-band { from { translate: 0 0; } to { translate: -30% 0; } }
-      @keyframes ewowo-band-r { from { translate: -30% 0; } to { translate: 0 0; } }
+      @keyframes ewowo-band { from { translate: 0 0; } to { translate: -20% 0; } }
+      @keyframes ewowo-band-r { from { translate: -20% 0; } to { translate: 0 0; } }
+      /* De banden lopen altijd traag door (transform), scrollen geeft er een duw bovenop (translate). */
+      @keyframes ewowo-loop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: no-preference) {
+        .band { animation: ewowo-loop 90s linear infinite; }
+        .band-r { animation-direction: reverse; }
+      }
       .band { display: block; width: max-content; white-space: nowrap; }
       @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
           .reveal { animation: ewowo-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
           .hero-photo { animation: ewowo-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
           .hero-tekst { animation: ewowo-lift linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
-          .band { animation: ewowo-band linear both; animation-timeline: view(); }
-          .band-r { animation-name: ewowo-band-r; }
+          .band { animation: ewowo-band linear both, ewowo-loop 90s linear infinite; animation-timeline: view(), auto; }
+          .band-r { animation-name: ewowo-band-r, ewowo-loop; animation-direction: normal, reverse; }
         }
       }
       /* De terugval: beweging.js zet .js-scroll op html en .in op wat in beeld komt. */
