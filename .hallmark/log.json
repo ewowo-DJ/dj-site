@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Booking Run",
+  "theme": "arcade",
+  "axes": "dark/pixel/chromatic-ember",
+  "hero": "Poster",
+  "nav": "edge bar",
+  "footer": "mast",
+  "imagery": "photographs (user)",
+  "photos": 0,
+  "entry": "hero name over booth photo",
+  "fingerprint": "ewowo-arcade-poster",
+  "sections": [
+   "Hero",
+   "Mixes",
+   "Over mij",
+   "Agenda (cursor row)",
+   "Fotos (two large, five small)",
+   "Boekingen band",
+   "Footer mast"
+  ],
+  "signature": "Zomerbar win lit as the ember cursor row",
+  "waived": [],
+  "prompt": "personal site for a Belgian drum and bass DJ, booking",
+  "date": "2026-12-05"
+ }
+]

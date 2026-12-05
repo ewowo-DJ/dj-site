@@ -6,19 +6,22 @@
 const cl = (pad, breedte = 1600) =>
   `https://res.cloudinary.com/devasysdf/image/upload/w_${breedte},q_auto,f_auto/${pad}`;
 
+// Je logo, wit op transparant (public/logo/). Verhouding 745 × 173.
+export const logo = {src: `${import.meta.env.BASE_URL}logo/ewowo-logo-wit.png`, alt: 'EWOWO', ratio: 745 / 173};
+
 export const fotograaf = 'Foto’s Zomerbar 2026: © Mauro Smismans';
 
 export const dj = {
   naam: 'EWOWO',
   echteNaam: 'Ewoud Van Biesen',
-  slogan: 'Drum & bass · Garage · Commercieel',
+  slogan: 'Drum & bass, garage en commerciële bangers.',
   intro:
     'Veelzijdig DJ met een scherp gevoel voor energie. Van drum & bass tot garage en catchy commerciële bangers, ewowo fixt het wel.',
   // positie: welk deel van de foto zichtbaar blijft als hij wordt bijgesneden (links/boven = 0%).
   heroFoto: {
     src: cl('v1783339134/7_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_ghg7w9.jpg', 2000),
     alt: 'EWOWO achter de decks in paars licht, met publiek op de voorgrond',
-    positie: '50% 45%',
+    positie: '50% 58%',
   },
   portret: {
     src: cl('v1783339437/2_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_mc1ugy.jpg', 1200),
@@ -75,6 +78,6 @@ export const boekingen = {
 // Laat een url leeg om die social weg te laten.
 export const socials = [
   {naam: 'Instagram', handle: '@_ewowo_', url: 'https://www.instagram.com/_ewowo_/'},
-  {naam: 'SoundCloud', handle: 'EWOWO', url: soundcloud},
+  {naam: 'SoundCloud', handle: 'DJ ewowo', url: soundcloud},
   {naam: 'DJ Collectief', handle: 'djcollectief.be', url: 'https://djcollectief.be/'},
 ];

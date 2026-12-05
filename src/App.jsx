@@ -5,53 +5,159 @@ import {Button} from '@astryxdesign/core/Button';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Grid} from '@astryxdesign/core/Grid';
 import {List, ListItem} from '@astryxdesign/core/List';
-import {Divider} from '@astryxdesign/core/Divider';
+import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Section} from '@astryxdesign/core/Section';
 import {Lightbox} from '@astryxdesign/core/Lightbox';
-import {dj, mixes, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
+import {dj, logo, mixes, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
 
-const fill = {width: '100%', height: '100%', objectFit: 'cover'};
-const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden'};
-const tileButton = {all: 'unset', cursor: 'zoom-in', display: 'block'};
-const embed = {width: '100%', height: '10rem', border: 0, borderRadius: 'var(--radius-page)'};
+const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
+const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden', border: '2px solid var(--color-border)'};
+const tileButton = {all: 'unset', cursor: 'zoom-in', display: 'block', borderRadius: 'var(--radius-page)'};
+const embed = {width: '100%', height: '24rem', border: 0, borderRadius: 'var(--radius-page)', display: 'block'};
+// De hero: foto en tekst in één cel, de tekst onderaan op een donkere scrim.
+const stack = {gridArea: '1 / 1'};
+const heroGrid = {height: 'min(calc(100dvh - 4.5rem), 54rem)', minHeight: '34rem', gridTemplateRows: 'minmax(0, 1fr)', overflow: 'hidden'};
+const heroScrim = {
+  ...stack,
+  alignSelf: 'end',
+  zIndex: 1,
+  background:
+    'linear-gradient(to top, color-mix(in oklab, var(--color-background-body) 92%, transparent) 0%, color-mix(in oklab, var(--color-background-body) 60%, transparent) 45%, transparent 100%)',
+};
+const container = {width: '100%', maxWidth: 1120, marginInline: 'auto'};
+const logoImg = {display: 'block', width: '100%', height: 'auto'};
+const logoSplit = {...logoImg, filter: 'drop-shadow(-1.5px 0 0 var(--color-crt-r)) drop-shadow(1.5px 0 0 var(--color-crt-c))'};
+const navLogo = {display: 'block', height: '1.75rem', width: 'auto'};
+const heroLogo = {width: 'clamp(16rem, 58vw, 46rem)'};
+const mastLogo = {width: 'clamp(15rem, 72vw, 60rem)'};
 
 const vandaag = new Date().toISOString().slice(0, 10);
-const datumFormaat = new Intl.DateTimeFormat('nl-NL', {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+const datumFormaat = new Intl.DateTimeFormat('nl-BE', {weekday: 'short', day: 'numeric', month: 'long', year: 'numeric'});
 const formatDatum = (iso) => datumFormaat.format(new Date(`${iso}T12:00:00`));
+const mailto = `mailto:${boekingen.email}`;
 
 const navItems = [
   ['Over mij', '#over-mij'],
   ['Mixes', '#mixes'],
   ['Agenda', '#agenda'],
   ["Foto's", '#fotos'],
-  ['Boekingen', '#boekingen'],
 ];
 
-function SectieKop({id, titel, tekst}) {
+function Nav() {
   return (
-    <VStack gap={2}>
-      <Heading level={2} id={id}>
-        {titel}
-      </Heading>
-      {tekst && <Text color="secondary">{tekst}</Text>}
+    <HStack gap={3} justify="between" align="center" wrap="wrap" paddingBlock={3} style={container}>
+      <a href="#top" aria-label={`${dj.naam}, naar boven`}>
+        <img src={logo.src} alt={logo.alt} style={navLogo} width={120} height={28} />
+      </a>
+      <HStack gap={1} align="center" wrap="wrap">
+        {navItems.map(([label, href]) => (
+          <Button key={href} label={label} variant="ghost" size="sm" href={href} className="nav-link" />
+        ))}
+        <Button label="Boek EWOWO" variant="primary" size="sm" href="#boekingen" />
+      </HStack>
+    </HStack>
+  );
+}
+
+function Hero() {
+  return (
+    <Section variant="transparent" padding={0}>
+      <Grid columns={1} style={heroGrid}>
+        <img
+          src={dj.heroFoto.src}
+          alt={dj.heroFoto.alt}
+          fetchPriority="high"
+          style={{...fill, ...stack, minHeight: 0, objectPosition: dj.heroFoto.positie}}
+        />
+        <VStack gap={5} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={8} style={heroScrim}>
+          <VStack gap={4} style={container}>
+            <Heading level={1} style={heroLogo}>
+              <img src={logo.src} alt={logo.alt} style={logoSplit} width={745} height={173} />
+            </Heading>
+            <Text type="large" textWrap="balance">
+              {dj.slogan}
+            </Text>
+            <HStack gap={4} wrap="wrap">
+              <Button label="Boek EWOWO" variant="primary" size="lg" href="#boekingen" />
+              <Button label="Luister mixes" variant="secondary" size="lg" href="#mixes" />
+            </HStack>
+          </VStack>
+        </VStack>
+      </Grid>
+    </Section>
+  );
+}
+
+function Mixes() {
+  return (
+    <VStack gap={6}>
+      <VStack gap={4}>
+        <Heading level={2} id="mixes">
+          Mixes
+        </Heading>
+        <Text type="large" color="secondary">
+          Luister terug wat ik onlangs gedraaid heb.
+        </Text>
+        <HStack gap={2} wrap="wrap">
+          {dj.genres.map((g) => (
+            <Badge key={g} label={g} variant="orange" />
+          ))}
+        </HStack>
+        {mixes.map((m) => (
+          <HStack key={m.titel}>
+            <Button label={m.titel} variant="secondary" href={m.url} target="_blank" />
+          </HStack>
+        ))}
+      </VStack>
+      {mixes
+        .filter((m) => m.embedUrl)
+        .map((m) => (
+          <iframe key={m.titel} title={m.titel} src={m.embedUrl} style={embed} loading="lazy" allow="autoplay" />
+        ))}
     </VStack>
   );
 }
 
-function Optredens() {
+function OverMij() {
+  return (
+    <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
+      <AspectRatio ratio={4 / 5} style={frame}>
+        <img src={dj.portret.src} alt={dj.portret.alt} style={{...fill, objectPosition: dj.portret.positie}} />
+      </AspectRatio>
+      <VStack gap={4}>
+        <Heading level={2} id="over-mij">
+          Over mij
+        </Heading>
+        <Text type="large" as="p" display="block">
+          {dj.intro}
+        </Text>
+        {dj.bio.map((alinea) => (
+          <Text key={alinea} as="p" display="block" color="secondary">
+            {alinea}
+          </Text>
+        ))}
+        <Text color="secondary">{dj.echteNaam}</Text>
+        <HStack gap={2} wrap="wrap">
+          {dj.kenmerken.map((k) => (
+            <Badge key={k} label={k} variant="neutral" />
+          ))}
+        </HStack>
+      </VStack>
+    </Grid>
+  );
+}
+
+function Agenda() {
   const komend = optredens
     .filter((o) => o.datum >= vandaag)
     .sort((a, b) => a.datum.localeCompare(b.datum));
 
   return (
     <VStack gap={6}>
-      <SectieKop id="agenda" titel="Agenda" />
+      <Heading level={2} id="agenda">
+        Agenda
+      </Heading>
       <VStack gap={2}>
         <Heading level={3}>Komende optredens</Heading>
         {komend.length > 0 ? (
@@ -59,7 +165,7 @@ function Optredens() {
             {komend.map((o) => (
               <ListItem
                 key={`${o.datum}-${o.locatie}`}
-                label={`${o.locatie} · ${o.stad}`}
+                label={`${o.locatie}, ${o.stad}`}
                 description={formatDatum(o.datum)}
                 href={o.ticketUrl || undefined}
                 target={o.ticketUrl ? '_blank' : undefined}
@@ -69,30 +175,31 @@ function Optredens() {
             ))}
           </List>
         ) : (
-          <Text color="secondary">
-            Er staan nu geen optredens gepland. Volg me op Instagram voor nieuwe data.
-          </Text>
+          <Text color="secondary">Er staan nu geen optredens gepland. Volg me op Instagram voor nieuwe data.</Text>
         )}
       </VStack>
-      {ervaring.length > 0 && (
-        <VStack gap={2}>
-          <Heading level={3}>Ervaring</Heading>
-          <List hasDividers edge="flush">
-            {ervaring.map((e) => (
-              <ListItem
-                key={`${e.jaar}-${e.titel}`}
-                label={e.titel}
-                description={String(e.jaar)}
-                endContent={
-                  e.notitie ? (
-                    <Badge label={e.notitie} variant={e.notitie === 'Winnaar' ? 'yellow' : 'neutral'} />
-                  ) : undefined
-                }
-              />
-            ))}
-          </List>
-        </VStack>
-      )}
+      <VStack gap={2}>
+        <Heading level={3}>Ervaring</Heading>
+        <List hasDividers edge="flush" density="spacious">
+          {ervaring.map((e) => (
+            <ListItem
+              key={`${e.jaar}-${e.titel}`}
+              isSelected={e.notitie === 'Winnaar'}
+              startContent={<Text type="figure">{String(e.jaar)}</Text>}
+              label={
+                <Text size="xl" weight="bold">
+                  {e.titel}
+                </Text>
+              }
+              endContent={
+                e.notitie ? (
+                  <Badge label={e.notitie} variant={e.notitie === 'Winnaar' ? 'yellow' : 'neutral'} />
+                ) : undefined
+              }
+            />
+          ))}
+        </List>
+      </VStack>
     </VStack>
   );
 }
@@ -102,193 +209,120 @@ function Fotos() {
   const [index, setIndex] = useState(0);
 
   return (
-    <VStack gap={6}>
-      <SectieKop id="fotos" titel="Foto's" />
-      <Grid columns={{minWidth: 220}} gap={3}>
-        {fotos.map((f, i) => (
+    <VStack gap={5}>
+      <Heading level={2} id="fotos">
+        Foto&apos;s
+      </Heading>
+      <Grid columns={{minWidth: 320, max: 2}} gap={3}>
+        {fotos.slice(0, 2).map((f, i) => (
           <button
             key={f.src}
             type="button"
+            className="tile"
             style={tileButton}
             aria-label={`Open ${f.alt}`}
             onClick={() => {
               setIndex(i);
               setIsOpen(true);
             }}>
-            <AspectRatio ratio={4 / 3} style={frame}>
+            <AspectRatio ratio={4 / 5} style={frame}>
               <img src={f.src} alt={f.alt} style={fill} loading="lazy" />
             </AspectRatio>
           </button>
         ))}
       </Grid>
-      <Text type="supporting" color="secondary">
-        {fotograaf}
-      </Text>
-      <Lightbox
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        media={fotos}
-        index={index}
-        onIndexChange={setIndex}
-        hasZoom
-      />
+      <Grid columns={{minWidth: 160, max: 5}} gap={3}>
+        {fotos.slice(2).map((f, j) => {
+          const i = j + 2;
+          return (
+          <button
+            key={f.src}
+            type="button"
+            className="tile"
+            style={tileButton}
+            aria-label={`Open ${f.alt}`}
+            onClick={() => {
+              setIndex(i);
+              setIsOpen(true);
+            }}>
+            <AspectRatio ratio={1} style={frame}>
+              <img src={f.src} alt={f.alt} style={fill} loading="lazy" />
+            </AspectRatio>
+          </button>
+          );
+        })}
+      </Grid>
+      <Lightbox isOpen={isOpen} onOpenChange={setIsOpen} media={fotos} index={index} onIndexChange={setIndex} hasZoom />
+    </VStack>
+  );
+}
+
+function Boekingen() {
+  return (
+    <Section variant="ember" paddingBlock={10} paddingInline={6}>
+      <VStack gap={5} style={container}>
+        <Heading level={2} id="boekingen" type="display-2" style={{textShadow: 'none'}}>
+          Boekingen
+        </Heading>
+        <Text type="large" as="p" display="block" textWrap="pretty">
+          {boekingen.tekst}
+        </Text>
+        <HStack>
+          <Button label={`Mail ${boekingen.email}`} variant="secondary" size="lg" href={mailto} />
+        </HStack>
+      </VStack>
+    </Section>
+  );
+}
+
+function Footer() {
+  const zichtbareSocials = socials.filter((s) => s.url);
+  return (
+    <VStack gap={6} paddingBlock={8} paddingInline={6} style={container} as="footer">
+      <img src={logo.src} alt={logo.alt} style={{...logoImg, ...mastLogo}} loading="lazy" width={745} height={173} />
+      <Grid columns={{minWidth: 240, max: 2}} gap={6}>
+        <VStack gap={2}>
+          <Heading level={3}>Volg mij</Heading>
+          <HStack gap={5} wrap="wrap">
+            {zichtbareSocials.map((s) => (
+              <Link key={s.naam} href={s.url} isExternalLink>
+                {s.handle ? `${s.naam}: ${s.handle}` : s.naam}
+              </Link>
+            ))}
+          </HStack>
+        </VStack>
+        <VStack gap={1}>
+          <Text type="supporting" color="secondary">
+            {fotograaf}
+          </Text>
+          <Text type="supporting" color="secondary">
+            © {new Date().getFullYear()} {dj.naam}, {dj.echteNaam}
+          </Text>
+        </VStack>
+      </Grid>
     </VStack>
   );
 }
 
 export default function App() {
-  const zichtbareSocials = socials.filter((s) => s.url);
-
   return (
     <Layout
       content={
-        <LayoutContent role="main" padding={6}>
-          <VStack hAlign="center">
-            <VStack gap={10} width="100%" maxWidth={1040}>
-              {/* Navigatie */}
-              <HStack gap={3} justify="between" align="center" wrap="wrap">
-                <Text type="large" weight="bold">
-                  {dj.naam}
-                </Text>
-                <HStack gap={1} wrap="wrap">
-                  {navItems.map(([label, href]) => (
-                    <Button key={href} label={label} variant="ghost" size="sm" href={href} />
-                  ))}
-                </HStack>
-              </HStack>
-
-              {/* Hero */}
-              <VStack gap={6} hAlign="center">
-                <VStack gap={3} hAlign="center">
-                  <Heading level={1} type="display-1" justify="center" textWrap="balance">
-                    {dj.naam}
-                  </Heading>
-                  <Text type="large" color="secondary" justify="center" textWrap="balance">
-                    {dj.slogan}
-                  </Text>
-                </VStack>
-                <HStack gap={3} wrap="wrap" justify="center">
-                  <Button label="Boek mij" variant="primary" href="#boekingen" />
-                  <Button label="Luister mixes" variant="secondary" href="#mixes" />
-                </HStack>
-              </VStack>
-              <Section variant="transparent" padding={0}>
-                <AspectRatio ratio={16 / 9} style={frame}>
-                  <img
-                    src={dj.heroFoto.src}
-                    alt={dj.heroFoto.alt}
-                    style={{...fill, objectPosition: dj.heroFoto.positie}}
-                  />
-                </AspectRatio>
-              </Section>
-
-              {/* Over mij */}
-              <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
-                <AspectRatio ratio={4 / 5} style={frame}>
-                  <img
-                    src={dj.portret.src}
-                    alt={dj.portret.alt}
-                    style={{...fill, objectPosition: dj.portret.positie}}
-                  />
-                </AspectRatio>
-                <VStack gap={4}>
-                  <SectieKop id="over-mij" titel="Over mij" tekst={dj.intro} />
-                  <Text color="secondary">{dj.echteNaam}</Text>
-                  {dj.bio.map((alinea) => (
-                    <Text key={alinea} as="p" display="block">
-                      {alinea}
-                    </Text>
-                  ))}
-                  <HStack gap={2} wrap="wrap">
-                    {dj.genres.map((g) => (
-                      <Badge key={g} label={g} variant="purple" />
-                    ))}
-                    {dj.kenmerken.map((k) => (
-                      <Badge key={k} label={k} variant="neutral" />
-                    ))}
-                  </HStack>
-                </VStack>
-              </Grid>
-
-              <Divider />
-
-              {/* Mixes */}
-              <VStack gap={6}>
-                <SectieKop id="mixes" titel="Mixes" tekst="Luister terug wat ik onlangs gedraaid heb." />
-                <VStack gap={6}>
-                  {mixes.map((m) => (
-                    <VStack key={m.titel} gap={2}>
-                      <HStack gap={3} justify="between" align="center" wrap="wrap">
-                        <VStack gap={0.5}>
-                          <Heading level={3}>{m.titel}</Heading>
-                          <Text color="secondary">{m.omschrijving}</Text>
-                        </VStack>
-                        <Button
-                          label="Open"
-                          size="sm"
-                          variant="secondary"
-                          href={m.url}
-                          target="_blank"
-                        />
-                      </HStack>
-                      {m.embedUrl && (
-                        <iframe
-                          title={m.titel}
-                          src={m.embedUrl}
-                          style={embed}
-                          loading="lazy"
-                          allow="autoplay"
-                        />
-                      )}
-                    </VStack>
-                  ))}
-                </VStack>
-              </VStack>
-
-              <Divider />
-
-              <Optredens />
-
-              <Divider />
-
+        <LayoutContent role="main" padding={0} style={{background: 'var(--color-background-body)'}}>
+          <VStack paddingInline={6} id="top">
+            <Nav />
+          </VStack>
+          <Hero />
+          <VStack paddingInline={6} paddingBlock={10}>
+            <VStack gap={10} style={container}>
+              <Mixes />
+              <OverMij />
+              <Agenda />
               <Fotos />
-
-              <Divider />
-
-              {/* Boekingen & socials */}
-              <Grid columns={{minWidth: 300, max: 2}} gap={8}>
-                <VStack gap={4}>
-                  <SectieKop id="boekingen" titel="Boekingen" tekst={boekingen.tekst} />
-                  <HStack>
-                    <Button
-                      label={`Mail ${boekingen.email}`}
-                      variant="primary"
-                      href={`mailto:${boekingen.email}`}
-                    />
-                  </HStack>
-                </VStack>
-                <VStack gap={2}>
-                  <Heading level={3}>Volg mij</Heading>
-                  <List hasDividers edge="flush">
-                    {zichtbareSocials.map((s) => (
-                      <ListItem
-                        key={s.naam}
-                        label={s.naam}
-                        description={s.handle || undefined}
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                    ))}
-                  </List>
-                </VStack>
-              </Grid>
-
-              <Text type="supporting" color="secondary" justify="center">
-                © {new Date().getFullYear()} {dj.naam}
-              </Text>
             </VStack>
           </VStack>
+          <Boekingen />
+          <Footer />
         </LayoutContent>
       }
     />
