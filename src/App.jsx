@@ -15,7 +15,18 @@ import {dj, logo, mixes, optredens, ervaring, fotos, fotograaf, boekingen, socia
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
 const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden', border: '2px solid var(--color-border)'};
-const tileButton = {all: 'unset', cursor: 'zoom-in', display: 'block', borderRadius: 'var(--radius-page)'};
+const tileButton = {
+  appearance: 'none',
+  background: 'none',
+  border: 0,
+  padding: 0,
+  margin: 0,
+  color: 'inherit',
+  font: 'inherit',
+  cursor: 'zoom-in',
+  display: 'block',
+  borderRadius: 'var(--radius-page)',
+};
 const embed = {width: '100%', height: '24rem', border: 0, borderRadius: 'var(--radius-page)', display: 'block'};
 // De hero: foto en tekst in één cel, de tekst onderaan op een donkere scrim.
 const stack = {gridArea: '1 / 1'};
@@ -75,13 +86,13 @@ function Hero() {
         />
         <VStack gap={5} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={8} style={heroScrim}>
           <VStack gap={4} style={container} className="hero-tekst">
-            <Heading level={1} style={heroLogo}>
+            <Heading level={1} style={heroLogo} className="grow-in">
               <img src={logo.src} alt={logo.alt} style={logoSplit} width={745} height={173} />
             </Heading>
-            <Text type="large" textWrap="balance">
+            <Text type="large" textWrap="balance" className="grow-in">
               {dj.slogan}
             </Text>
-            <HStack gap={4} wrap="wrap">
+            <HStack gap={4} wrap="wrap" className="grow-in">
               <Button label="Boek EWOWO" variant="primary" size="lg" href="#boekingen" />
               <Button label="Luister mixes" variant="secondary" size="lg" href="#mixes" />
             </HStack>
@@ -228,6 +239,9 @@ function Agenda() {
   );
 }
 
+const stripFotos = fotos.slice(2);
+const stripTile = {...tileButton, flexShrink: 0, width: 'clamp(11rem, 24vw, 17rem)', marginInlineEnd: 'var(--spacing-3)'};
+
 function Fotos() {
   const [isOpen, setIsOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -242,7 +256,7 @@ function Fotos() {
           <button
             key={f.src}
             type="button"
-            className="tile"
+            className="tile pop"
             style={tileButton}
             aria-label={`Open ${f.alt}`}
             onClick={() => {
@@ -255,27 +269,33 @@ function Fotos() {
           </button>
         ))}
       </Grid>
-      <Grid columns={{minWidth: 160, max: 5}} gap={3}>
-        {fotos.slice(2).map((f, j) => {
-          const i = j + 2;
-          return (
-          <button
-            key={f.src}
-            type="button"
-            className="tile"
-            style={tileButton}
-            aria-label={`Open ${f.alt}`}
-            onClick={() => {
-              setIndex(i);
-              setIsOpen(true);
-            }}>
-            <AspectRatio ratio={1} style={frame}>
-              <img src={f.src} alt={f.alt} style={fill} loading="lazy" />
-            </AspectRatio>
-          </button>
-          );
-        })}
-      </Grid>
+      {/* De fotostrip: twee keer dezelfde rij, zodat de lus naadloos is; de kopie is onzichtbaar voor toetsenbord en schermlezer. */}
+      <HStack paddingBlock={3} style={{overflow: 'clip'}}>
+        <HStack className="strip" style={{width: 'max-content'}}>
+          {[...stripFotos, ...stripFotos].map((f, k) => {
+            const i = 2 + (k % stripFotos.length);
+            const kopie = k >= stripFotos.length;
+            return (
+              <button
+                key={`${f.src}-${k}`}
+                type="button"
+                className="tile pop"
+                style={stripTile}
+                aria-label={`Open ${f.alt}`}
+                aria-hidden={kopie || undefined}
+                tabIndex={kopie ? -1 : undefined}
+                onClick={() => {
+                  setIndex(i);
+                  setIsOpen(true);
+                }}>
+                <AspectRatio ratio={1} style={frame}>
+                  <img src={f.src} alt={f.alt} style={fill} loading="lazy" />
+                </AspectRatio>
+              </button>
+            );
+          })}
+        </HStack>
+      </HStack>
       <Lightbox isOpen={isOpen} onOpenChange={setIsOpen} media={fotos} index={index} onIndexChange={setIndex} hasZoom />
     </VStack>
   );

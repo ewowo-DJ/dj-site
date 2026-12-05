@@ -17,7 +17,7 @@ export function startBeweging() {
       }),
     {rootMargin: '0px 0px -12% 0px'},
   );
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  document.querySelectorAll('.reveal, .pop').forEach((el) => io.observe(el));
 
   let wacht = false;
   const teken = () => {
@@ -33,12 +33,6 @@ export function startBeweging() {
       const p = Math.min(1, y / (0.85 * h));
       el.style.translate = `0 ${-45 * p}%`;
       el.style.opacity = String(1 - p);
-    });
-    document.querySelectorAll('.band').forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (h - r.top) / (h + r.height)));
-      const t = el.classList.contains('band-r') ? -20 * (1 - p) : -20 * p;
-      el.style.translate = `${t}% 0`;
     });
   };
   const opScroll = () => {
