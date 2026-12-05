@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Deze pagina bestaat niet. Ga terug naar de site van DJ EWOWO." />
+    <title>Niet gevonden · EWOWO · DJ</title>
+    <style>
+/* Hallmark · page: 404 for the EWOWO site · theme: Arcade, the site's own tokens copied from src/theme.js · one action back home */
+      :root {
+        --paper: oklch(14% 0.04 312);
+        --ink: oklch(95% 0.014 315);
+        --muted: oklch(74% 0.024 315);
+        --ember: oklch(66% 0.215 40);
+        --acid: oklch(88% 0.195 115);
+        --on-ember: oklch(14% 0.04 312);
+        --crt-r: oklch(63% 0.24 25);
+        --crt-c: oklch(78% 0.14 200);
+        --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --figure: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        --space: 1.5rem;
+      }
+      * { box-sizing: border-box; }
+      html, body { overflow-x: clip; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: var(--space);
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 1.0625rem;
+        line-height: 1.5;
+      }
+      main { width: 100%; max-width: 40rem; display: grid; gap: var(--space); }
+      .logo { width: min(100%, 28rem); height: auto; display: block; filter: drop-shadow(-1.5px 0 0 var(--crt-r)) drop-shadow(1.5px 0 0 var(--crt-c)); }
+      .code { margin: 0; font-family: var(--figure); font-weight: 700; font-size: clamp(4rem, 18vw, 9rem); line-height: 1; color: var(--acid); }
+      h1 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.05; font-weight: 900; letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--muted); max-width: 32rem; }
+      .acties { display: flex; flex-wrap: wrap; gap: 1rem; }
+      a.knop {
+        display: inline-block;
+        padding: 0.75rem 1.25rem;
+        border: 2px solid var(--ink);
+        border-radius: 4px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 6px 6px 0 var(--acid);
+        transition: translate 120ms ease-out, box-shadow 120ms ease-out;
+      }
+      a.knop.primair { background: var(--ember); color: var(--on-ember); }
+      a.knop.tweede { background: transparent; color: var(--ink); }
+      a.knop:hover { translate: -1px -1px; }
+      a.knop:active { translate: 3px 3px; box-shadow: 2px 2px 0 var(--acid); }
+      a.knop:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; transition: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        .code { animation: glitch 600ms steps(6, end) both; }
+        @keyframes glitch { 0% { opacity: 0; translate: -0.5rem 0; } 40% { opacity: 1; translate: 0.4rem 0; } 70% { translate: -0.2rem 0; } 100% { translate: 0 0; } }
+      }
+      @media (prefers-reduced-motion: reduce) { a.knop { transition: none; } a.knop:hover, a.knop:active { translate: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/dj-site/" aria-label="EWOWO, naar de startpagina">
+        <img class="logo" src="/dj-site/logo/ewowo-logo-wit.png" alt="EWOWO" width="745" height="173" />
+      </a>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>Deze track staat niet in de set.</h1>
+      <p>De pagina die je zoekt bestaat niet (meer). Terug naar de dansvloer?</p>
+      <div class="acties">
+        <a class="knop primair" href="/dj-site/">Naar de startpagina</a>
+        <a class="knop tweede" href="/dj-site/#boekingen">Boek EWOWO</a>
+      </div>
+    </main>
+  </body>
+</html>

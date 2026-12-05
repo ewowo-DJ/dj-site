@@ -1,5 +1,6 @@
-import {useEffect, useState} from 'react';
-import {startBeweging} from './beweging';
+import {lazy, Suspense, useEffect, useState} from 'react';
+import {startBeweging, startOvergangen} from './beweging';
+import {startMuziekLuisteraar} from './muziek';
 import {VStack, HStack, Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
@@ -9,9 +10,10 @@ import {List, ListItem} from '@astryxdesign/core/List';
 import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Section} from '@astryxdesign/core/Section';
-import {Lightbox} from '@astryxdesign/core/Lightbox';
+// De lightbox laadt pas als iemand een foto opent.
+const Lightbox = lazy(() => import('@astryxdesign/core/Lightbox').then((m) => ({default: m.Lightbox})));
 import Mengpaneel from './Mengpaneel';
-import {dj, logo, mixes, soundcloudProfiel, instagram, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
+import {dj, logo, mixes, soundcloudProfiel, instagram, tiktok, setup, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
 const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden', border: '2px solid var(--color-border)'};
@@ -81,6 +83,8 @@ function Hero() {
       <Grid columns={1} style={heroGrid}>
         <img
           src={dj.heroFoto.src}
+          srcSet={dj.heroFoto.srcSet}
+          sizes="100vw"
           alt={dj.heroFoto.alt}
           fetchPriority="high"
           className="hero-photo"
@@ -124,6 +128,7 @@ function Banden() {
 }
 
 function Mixes() {
+  useMuziek();
   return (
     <VStack gap={6} className="reveal">
       <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center">
@@ -156,10 +161,71 @@ function Mixes() {
               </VStack>
               {m.genre ? <Badge label={m.genre} variant="orange" /> : null}
             </HStack>
-            <iframe title={`${m.titel}, SoundCloud-speler`} src={m.embedUrl} style={embed} loading="lazy" allow="autoplay" />
+            <iframe
+              title={`${m.titel}, SoundCloud-speler`}
+              data-titel={m.titel}
+              src={m.embedUrl}
+              style={embed}
+              loading="lazy"
+              allow="autoplay"
+            />
           </VStack>
         ))}
       </VStack>
+    </VStack>
+  );
+}
+
+// De mixes melden het mengpaneel wanneer er muziek speelt.
+function useMuziek() {
+  useEffect(() => startMuziekLuisteraar(), []);
+}
+
+// Achter de decks: je materiaal, als lijst. Staat pas op de site als src/data/setup.json gevuld is.
+function AchterDeDecks() {
+  if (setup.length === 0) return null;
+  return (
+    <VStack gap={4} className="reveal">
+      <Heading level={2} id="setup">
+        Achter de decks
+      </Heading>
+      <List hasDividers edge="flush" density="spacious">
+        {setup.map((s) => (
+          <ListItem
+            key={`${s.onderdeel}-${s.model}`}
+            label={
+              <Text size="xl" weight="bold">
+                {s.model}
+              </Text>
+            }
+            description={s.notitie ? `${s.onderdeel}: ${s.notitie}` : s.onderdeel}
+          />
+        ))}
+      </List>
+    </VStack>
+  );
+}
+
+// TikTok: video's van TikTok zelf. Staat pas op de site als src/data/tiktok.json gevuld is.
+function TikTok() {
+  if (tiktok.length === 0) return null;
+  return (
+    <VStack gap={5} className="reveal">
+      <Heading level={2} id="tiktok">
+        TikTok
+      </Heading>
+      <HStack gap={3} paddingBlockEnd={3} style={{overflowX: 'auto', scrollSnapType: 'x mandatory'}}>
+        {tiktok.map((id) => (
+          <iframe
+            key={id}
+            title={`TikTok-video ${id}`}
+            src={`https://www.tiktok.com/embed/v2/${id}`}
+            style={{...instaPost, height: '36rem', scrollSnapAlign: 'start'}}
+            loading="lazy"
+            allow="encrypted-media; fullscreen"
+          />
+        ))}
+      </HStack>
     </VStack>
   );
 }
@@ -199,7 +265,7 @@ function OverMij() {
   return (
     <Grid columns={{minWidth: 300, max: 2}} gap={8} align="center" className="reveal">
       <AspectRatio ratio={4 / 5} style={frame}>
-        <img src={dj.portret.src} alt={dj.portret.alt} style={{...fill, objectPosition: dj.portret.positie}} />
+        <img src={dj.portret.src} srcSet={dj.portret.srcSet} sizes="(max-width: 44rem) 100vw, 34rem" loading="lazy" decoding="async" alt={dj.portret.alt} style={{...fill, objectPosition: dj.portret.positie}} />
       </AspectRatio>
       <VStack gap={4}>
         <Heading level={2} id="over-mij">
@@ -313,7 +379,7 @@ function Fotos() {
               setIsOpen(true);
             }}>
             <AspectRatio ratio={4 / 5} style={frame}>
-              <img src={f.src} alt={f.alt} style={fill} loading="lazy" />
+              <img src={f.src} srcSet={f.srcSet} sizes="(max-width: 44rem) 100vw, 34rem" alt={f.alt} style={fill} loading="lazy" decoding="async" />
             </AspectRatio>
           </button>
         ))}
@@ -338,14 +404,18 @@ function Fotos() {
                   setIsOpen(true);
                 }}>
                 <AspectRatio ratio={1} style={frame}>
-                  <img src={f.src} alt={f.alt} style={fill} loading="lazy" />
+                  <img src={f.klein} alt={f.alt} style={fill} loading="lazy" decoding="async" />
                 </AspectRatio>
               </button>
             );
           })}
         </HStack>
       </HStack>
-      <Lightbox isOpen={isOpen} onOpenChange={setIsOpen} media={fotos} index={index} onIndexChange={setIndex} hasZoom />
+      {isOpen ? (
+        <Suspense fallback={null}>
+          <Lightbox isOpen={isOpen} onOpenChange={setIsOpen} media={fotos} index={index} onIndexChange={setIndex} hasZoom />
+        </Suspense>
+      ) : null}
     </VStack>
   );
 }
@@ -399,6 +469,7 @@ function Footer() {
 
 export default function App() {
   useEffect(() => startBeweging(), []);
+  useEffect(() => startOvergangen(), []);
   return (
     <Layout
       content={
@@ -412,9 +483,11 @@ export default function App() {
             <VStack gap={10} style={container}>
               <Mixes />
               <OverMij />
+              <AchterDeDecks />
               <Agenda />
               <Fotos />
               <Instagram />
+              <TikTok />
             </VStack>
           </VStack>
           <Boekingen />

@@ -5,6 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EWOWO · DJ</title>
     <meta name="description" content="EWOWO is een Belgische DJ voor drum & bass, garage en commerciële bangers. Boek EWOWO voor je fuif, bar of feest." />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="canonical" href="https://djcollectief.be/dj-site/" />
+    <!-- Voor Google: wie EWOWO is, in een vorm die zoekmachines lezen. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "EWOWO",
+  "alternateName": "Ewoud Van Biesen",
+  "description": "Belgische DJ voor drum & bass, garage en commerciële bangers. Winnaar van de Zomerbar Chiro DJ-contest 2026.",
+  "genre": [
+    "Drum & bass",
+    "Garage",
+    "Commercieel"
+  ],
+  "url": "https://djcollectief.be/dj-site/",
+  "image": "https://res.cloudinary.com/devasysdf/image/upload/w_1200,q_auto,f_jpg/v1783339134/7_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_ghg7w9.jpg",
+  "logo": "https://djcollectief.be/dj-site/logo/ewowo-logo-wit.png",
+  "email": "mailto:ewowo@outlook.be",
+  "sameAs": [
+    "https://www.instagram.com/_ewowo_/",
+    "https://soundcloud.com/user-390911959",
+    "https://djcollectief.be/"
+  ],
+  "award": "Winnaar Zomerbar Chiro DJ-contest 2026"
+}
+    </script>
     <style>
 /* Hallmark · shape: Booking Run (swap from Narrative Workflow) · genre: playful · theme: Arcade (deal 2/3, seed personal-belgian-drum-bass-0e8e·a3a08bcf·2026-12-05·r0) · redesign: full · draw: 638e1f
  * hero: Poster (swap from Index) · nav: edge bar, wordmark, four anchors and one action (anchors hide under 40rem) · footer: mast · imagery: photographs (the user's own) · signature: the Zomerbar win lit as the cursor row in the experience list · arcade: ember/grille
@@ -13,7 +40,7 @@
 /* Hallmark · hero-review: fix · 5 findings · 3 resolved, 1 unresolved (owner kept the photo's own light), 1 declined (Floor 13) · finish-review: subagent · 7 findings · 6 resolved, 1 noted (section heads, owner's copy) · gap: none */
 /* Hallmark · dropped {`mailto:${boekingen.email}`} · the band's button uses the shared mailto constant, same address */
 /* Hallmark · dropped {m.url} · each mix now has its own player; the button links to the SoundCloud profile (soundcloudProfiel) */
-/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts, hero text lifts away, two genre bands run slowly in opposite directions (not tied to scroll) · after jasperssauzen.be: hero grows in on load, photos pop open, a photo strip runs and pauses on hover (F8 WARN kept: the owner asked twice for scroll motion) · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
+/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts, hero text lifts away, two genre bands run slowly in opposite directions (not tied to scroll) · after jasperssauzen.be: hero grows in on load, photos pop open, a photo strip runs and pauses on hover (F8 WARN kept: the owner asked twice for scroll motion) · nav jumps glide and the landing heading glitches in · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
 /* Hallmark · note · colours and faces live in the Astryx theme (src/theme.js), the project's declared theme block; photographs stay untinted because the user picked them for their own light */
       html, body { overflow-x: clip; }
       .tile:focus-visible { outline: 3px solid var(--focus-outline-color); outline-offset: 3px; transition: none; }
@@ -72,6 +99,19 @@
       }
       .js-scroll .pop { opacity: 0; scale: 0.4; transition: opacity 900ms var(--ease-entrance), scale 900ms var(--ease-entrance); }
       .js-scroll .pop.in { opacity: 1; scale: 1; }
+      /* Sectieovergangen: de nav glijdt naar de sectie, en de kop waar je landt krijgt een korte RGB-glitch. */
+      @keyframes ewowo-aankomst {
+        0% { opacity: 0; translate: -0.5rem 0; }
+        30% { opacity: 1; translate: 0.35rem 0; }
+        60% { translate: -0.15rem 0; }
+        100% { opacity: 1; translate: 0 0; }
+      }
+      [id] { scroll-margin-top: var(--spacing-6); }
+      h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+      @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+        h2.aankomst { animation: ewowo-aankomst 520ms steps(6, end) both; }
+      }
       /* De terugval: beweging.js zet .js-scroll op html en .in op wat in beeld komt. */
       .js-scroll .reveal { opacity: 0; translate: 0 5rem; scale: 0.96; transition: opacity 700ms var(--ease-entrance), translate 700ms var(--ease-entrance), scale 700ms var(--ease-entrance); }
       .js-scroll .reveal.in { opacity: 1; translate: 0 0; scale: 1; }

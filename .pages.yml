@@ -1,0 +1,112 @@
+# Pages CMS: beheer de lijsten van de site zonder code.
+# Log in op https://app.pagescms.org met GitHub, installeer de app op ewowo-DJ/dj-site en open de repo.
+# Elke keer dat je bewaart, komt er een commit en staat de site een minuut later online.
+content:
+  - name: optredens
+    label: Komende optredens
+    type: file
+    path: src/data/optredens.json
+    list: true
+    fields:
+      - name: datum
+        label: Datum (JJJJ-MM-DD)
+        type: string
+        required: true
+        pattern: '^\d{4}-\d{2}-\d{2}$'
+      - name: locatie
+        label: Locatie of event
+        type: string
+        required: true
+      - name: stad
+        label: Gemeente
+        type: string
+      - name: ticketUrl
+        label: Link naar tickets of event (mag leeg)
+        type: string
+  - name: ervaring
+    label: Ervaring
+    type: file
+    path: src/data/ervaring.json
+    list: true
+    fields:
+      - name: jaar
+        type: number
+        required: true
+      - name: titel
+        type: string
+        required: true
+      - name: notitie
+        label: Prijs
+        type: select
+        options:
+          values: ['', Winnaar, Finalist]
+  - name: mixes
+    label: Mixes
+    type: file
+    path: src/data/mixes.json
+    list: true
+    fields:
+      - name: titel
+        type: string
+        required: true
+      - name: jaar
+        type: number
+      - name: genre
+        label: Genre (mag leeg)
+        type: string
+      - name: omschrijving
+        type: string
+      - name: url
+        label: SoundCloud-link van de track
+        type: string
+        required: true
+  - name: instagram
+    label: Instagram-posts
+    type: file
+    path: src/data/instagram.json
+    list: true
+    fields:
+      - name: link
+        label: Link naar de post (instagram.com/p/...)
+        type: string
+        required: true
+  - name: tiktok
+    label: TikTok-video's
+    type: file
+    path: src/data/tiktok.json
+    list: true
+    fields:
+      - name: link
+        label: Link naar de video (tiktok.com/@.../video/...)
+        type: string
+        required: true
+  - name: fotos
+    label: Foto's
+    type: file
+    path: src/data/fotos.json
+    list: true
+    fields:
+      - name: pad
+        label: Cloudinary-pad (alles na /upload/)
+        type: string
+        required: true
+      - name: alt
+        label: Wat staat er op de foto
+        type: string
+        required: true
+  - name: setup
+    label: Achter de decks
+    type: file
+    path: src/data/setup.json
+    list: true
+    fields:
+      - name: onderdeel
+        label: Onderdeel (bv. Controller, Koptelefoon)
+        type: string
+        required: true
+      - name: model
+        type: string
+        required: true
+      - name: notitie
+        label: Waarom deze (mag leeg)
+        type: string
