@@ -225,6 +225,8 @@ function OverMij() {
 }
 
 function Agenda() {
+  // De cursorrij: in rust staat de overwinning in het oranje, onder de muis de rij waar je over hovert.
+  const [hover, setHover] = useState(null);
   const komend = optredens
     .filter((o) => o.datum >= vandaag)
     .sort((a, b) => a.datum.localeCompare(b.datum));
@@ -256,11 +258,12 @@ function Agenda() {
       </VStack>
       <VStack gap={2}>
         <Heading level={3}>Ervaring</Heading>
-        <List hasDividers edge="flush" density="spacious">
-          {ervaring.map((e) => (
+        <List hasDividers edge="flush" density="spacious" onMouseLeave={() => setHover(null)}>
+          {ervaring.map((e, i) => (
             <ListItem
               key={`${e.jaar}-${e.titel}`}
-              isSelected={e.notitie === 'Winnaar'}
+              isSelected={hover === null ? e.notitie === 'Winnaar' : hover === i}
+              onMouseEnter={() => setHover(i)}
               startContent={<Text type="figure">{String(e.jaar)}</Text>}
               label={
                 <Text size="xl" weight="bold">
