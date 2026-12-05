@@ -64,10 +64,11 @@ export const optredens = [];
 
 // Ervaring: eerdere optredens en prijzen, nieuwste eerst.
 export const ervaring = [
+  {jaar: 2026, titel: 'Nacht van de Jeugdbeweging Lebbeke'},
   {jaar: 2026, titel: 'Zomerbar Chiro DJ-contest', notitie: 'Winnaar'},
-  {jaar: 2026, titel: 'Scouts en Gidsen'},
+  {jaar: 2026, titel: 'Scouts en Gisten'},
   {jaar: 2026, titel: 'Roozekes DnB', notitie: 'Finalist'},
-  {jaar: 2025, titel: 'Scouts en Gidsen'},
+  {jaar: 2025, titel: 'Scouts en Gisten'},
   {jaar: 2025, titel: 'Fonteinbar Scouts Lebbeke'},
   {jaar: 2025, titel: 'Districtsfuif District Land van Aymon'},
 ];
