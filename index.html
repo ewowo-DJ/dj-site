@@ -12,7 +12,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a DJ page argues little; let the name and the photo carry the first screen instead of a tagline */
 /* Hallmark · hero-review: fix · 5 findings · 3 resolved, 1 unresolved (owner kept the photo's own light), 1 declined (Floor 13) · finish-review: subagent · 7 findings · 6 resolved, 1 noted (section heads, owner's copy) · gap: none */
 /* Hallmark · dropped {`mailto:${boekingen.email}`} · the band's button uses the shared mailto constant, same address */
-/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts (F8 WARN kept: the owner asked for scroll motion) · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
+/* Hallmark · motion · hover: photo tiles lift with the acid shadow, nav logo widens its RGB split · scroll: one reveal per section, hero photo drifts, hero text lifts away, two genre bands slide against each other (F8 WARN kept: the owner asked twice for scroll motion) · hairline: mixer figure (public/hairline/) in Mixes, kernel unchanged */
 /* Hallmark · note · colours and faces live in the Astryx theme (src/theme.js), the project's declared theme block; photographs stay untinted because the user picked them for their own light */
       html, body { overflow-x: clip; }
       .tile:focus-visible { outline: 3px solid var(--focus-outline-color); outline-offset: 3px; transition: none; }
@@ -33,15 +33,27 @@
         .tile:hover img { scale: 1.06; }
         .logo-link:hover img { translate: 0 -2px; filter: drop-shadow(-2px 0 0 var(--color-crt-r)) drop-shadow(2px 0 0 var(--color-crt-c)); }
       }
-      /* Scroll: één reveal per blok, en de hero-foto zoomt traag mee terwijl je wegscrollt (op vraag van de eigenaar: scrollbeweging). */
-      @keyframes ewowo-reveal { from { opacity: 0; translate: 0 3rem; } to { opacity: 1; translate: 0 0; } }
-      @keyframes ewowo-drift { to { scale: 1.12; translate: 0 8%; } }
+      /* Scroll (op vraag van de eigenaar: duidelijke scrollbeweging). De hero-tekst zakt weg en de foto zoomt,
+       * twee genrebanden schuiven tegen elkaar in, elk blok komt omhoog. Met CSS-scrolltijdlijnen waar die bestaan,
+       * anders zet src/beweging.js dezelfde waarden; met reduced motion staat alles stil. */
+      @keyframes ewowo-reveal { from { opacity: 0; translate: 0 5rem; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+      @keyframes ewowo-drift { to { scale: 1.18; translate: 0 10%; } }
+      @keyframes ewowo-lift { to { translate: 0 -45%; opacity: 0; } }
+      @keyframes ewowo-band { from { translate: 0 0; } to { translate: -30% 0; } }
+      @keyframes ewowo-band-r { from { translate: -30% 0; } to { translate: 0 0; } }
+      .band { display: block; width: max-content; white-space: nowrap; }
       @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
-          .reveal { animation: ewowo-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-          .hero-photo { animation: ewowo-drift linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+          .reveal { animation: ewowo-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+          .hero-photo { animation: ewowo-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+          .hero-tekst { animation: ewowo-lift linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+          .band { animation: ewowo-band linear both; animation-timeline: view(); }
+          .band-r { animation-name: ewowo-band-r; }
         }
       }
+      /* De terugval: beweging.js zet .js-scroll op html en .in op wat in beeld komt. */
+      .js-scroll .reveal { opacity: 0; translate: 0 5rem; scale: 0.96; transition: opacity 700ms var(--ease-entrance), translate 700ms var(--ease-entrance), scale 700ms var(--ease-entrance); }
+      .js-scroll .reveal.in { opacity: 1; translate: 0 0; scale: 1; }
       @media (prefers-reduced-motion: reduce) {
         .tile, .tile img, .logo-link img { transition: none; }
         .tile:hover, .logo-link:hover img { translate: none; }

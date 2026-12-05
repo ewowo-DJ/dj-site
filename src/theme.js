@@ -67,6 +67,7 @@ export const ewowoTheme = defineTheme({
   localTokens: {
     '--color-crt-r': c.crtR,
     '--color-crt-c': c.crtC,
+    '--color-acid': c.acid,
   },
 
   tokens: {

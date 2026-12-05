@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
+import {startBeweging} from './beweging';
 import {VStack, HStack, Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
@@ -18,7 +19,7 @@ const tileButton = {all: 'unset', cursor: 'zoom-in', display: 'block', borderRad
 const embed = {width: '100%', height: '24rem', border: 0, borderRadius: 'var(--radius-page)', display: 'block'};
 // De hero: foto en tekst in één cel, de tekst onderaan op een donkere scrim.
 const stack = {gridArea: '1 / 1'};
-const heroGrid = {height: 'min(calc(100dvh - 4.5rem), 54rem)', minHeight: '34rem', gridTemplateRows: 'minmax(0, 1fr)', overflow: 'hidden'};
+const heroGrid = {height: 'min(calc(100dvh - 4.5rem), 54rem)', minHeight: '34rem', gridTemplateRows: 'minmax(0, 1fr)', overflow: 'clip'};
 const heroScrim = {
   ...stack,
   alignSelf: 'end',
@@ -73,7 +74,7 @@ function Hero() {
           style={{...fill, ...stack, minHeight: 0, objectPosition: dj.heroFoto.positie}}
         />
         <VStack gap={5} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={8} style={heroScrim}>
-          <VStack gap={4} style={container}>
+          <VStack gap={4} style={container} className="hero-tekst">
             <Heading level={1} style={heroLogo}>
               <img src={logo.src} alt={logo.alt} style={logoSplit} width={745} height={173} />
             </Heading>
@@ -88,6 +89,22 @@ function Hero() {
         </VStack>
       </Grid>
     </Section>
+  );
+}
+
+// Twee genrebanden die tegen elkaar in schuiven terwijl je scrolt. Puur sfeer: verborgen voor schermlezers.
+const bandTekst = Array(4).fill(dj.genres.join(' / ')).join(' / ') + ' /';
+
+function Banden() {
+  return (
+    <VStack gap={2} paddingBlock={8} style={{overflow: 'clip'}} aria-hidden="true">
+      <Text type="display-2" className="band">
+        {bandTekst}
+      </Text>
+      <Text type="display-2" className="band band-r" style={{color: 'var(--color-acid)'}}>
+        {bandTekst}
+      </Text>
+    </VStack>
   );
 }
 
@@ -310,14 +327,16 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(() => startBeweging(), []);
   return (
     <Layout
       content={
-        <LayoutContent role="main" padding={0} style={{background: 'var(--color-background-body)'}}>
+        <LayoutContent role="main" padding={0} style={{background: 'var(--color-background-body)', overflow: 'visible'}}>
           <VStack paddingInline={6} id="top">
             <Nav />
           </VStack>
           <Hero />
+          <Banden />
           <VStack paddingInline={6} paddingBlock={10}>
             <VStack gap={10} style={container}>
               <Mixes />
