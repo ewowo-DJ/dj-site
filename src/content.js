@@ -25,7 +25,7 @@ export const fotograaf = 'Foto’s Zomerbar 2026: © Mauro Smismans';
 export const dj = {
   naam: 'EWOWO',
   echteNaam: 'Ewoud Van Biesen',
-  slogan: 'Drum & bass, garage en commerciële bangers.',
+  slogan: 'Drum & bass, house, garage en commerciële bangers.',
   intro:
     'Veelzijdig DJ met een scherp gevoel voor energie. Van drum & bass tot garage en catchy commerciële bangers, ewowo fixt het wel.',
   // positie: welk deel van de foto zichtbaar blijft als hij wordt bijgesneden (links/boven = 0%).
@@ -41,7 +41,7 @@ export const dj = {
     alt: 'EWOWO aan de draaitafels, met lichtstrepen door een lange belichting',
     positie: '50% 35%',
   },
-  genres: ['Drum & bass', 'Garage', 'Commercieel'],
+  genres: ['Drum & bass', 'House', 'Garage', 'Commercieel'],
   kenmerken: ['Energy', 'Vibes', 'Allrounder'],
   bio: [
     'Winnaar van de Zomerbar Chiro HK DJ-contest 2026 en finalist van Roozekes DnB. Of het nu een fuif, een bar of een contest is: de dansvloer blijft vol.',
