@@ -13,7 +13,8 @@ import {Section} from '@astryxdesign/core/Section';
 // De lightbox laadt pas als iemand een foto opent.
 const Lightbox = lazy(() => import('@astryxdesign/core/Lightbox').then((m) => ({default: m.Lightbox})));
 import Mengpaneel from './Mengpaneel';
-import {dj, logo, mixes, soundcloudProfiel, instagram, tiktok, setup, optredens, ervaring, fotos, fotograaf, boekingen, socials} from './content';
+import LogoMasker from './LogoMasker';
+import {dj, logo, mixes, soundcloudProfiel, instagram, tiktok, setup, optredens, ervaring, fotos, letterFotos, fotograaf, boekingen, socials} from './content';
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
 const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden', border: '2px solid var(--color-border)'};
@@ -46,7 +47,7 @@ const container = {width: '100%', maxWidth: 1120, marginInline: 'auto'};
 const logoImg = {display: 'block', width: '100%', height: 'auto'};
 const logoSplit = {...logoImg, filter: 'drop-shadow(-1.5px 0 0 var(--color-crt-r)) drop-shadow(1.5px 0 0 var(--color-crt-c))'};
 const navLogo = {display: 'block', height: '1.75rem', width: 'auto'};
-const heroLogo = {width: 'clamp(16rem, 58vw, 46rem)'};
+const heroLogo = {width: 'min(100%, 60rem)'};
 const mastLogo = {width: 'clamp(15rem, 72vw, 60rem)'};
 
 const vandaag = new Date().toISOString().slice(0, 10);
@@ -93,7 +94,7 @@ function Hero() {
         <VStack gap={5} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={8} style={heroScrim}>
           <VStack gap={4} style={container} className="hero-tekst">
             <Heading level={1} style={heroLogo} className="grow-in">
-              <img src={logo.src} alt={logo.alt} style={logoSplit} width={745} height={173} />
+              <LogoMasker fotos={letterFotos} alt={logo.alt} style={logoSplit} />
             </Heading>
             <Text type="large" textWrap="balance" className="grow-in">
               {dj.slogan}
@@ -430,8 +431,9 @@ function Boekingen() {
         <Text type="large" as="p" display="block" textWrap="pretty">
           {boekingen.tekst}
         </Text>
-        <HStack>
+        <HStack gap={4} wrap="wrap">
           <Button label={`Mail ${boekingen.email}`} variant="secondary" size="lg" href={mailto} />
+          <Button label="Stuur een DM op Instagram" variant="secondary" size="lg" href={boekingen.instagramDm} target="_blank" />
         </HStack>
       </VStack>
     </Section>

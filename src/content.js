@@ -11,8 +11,9 @@ import setupData from './data/setup.json';
 
 // Foto's staan op je Cloudinary-account (dezelfde als op djcollectief.be).
 // cl() vraagt een verkleinde, snel ladende versie op.
-const cl = (pad, breedte = 1600) =>
-  `https://res.cloudinary.com/devasysdf/image/upload/w_${breedte},q_auto,f_auto/${pad}`;
+// uitsnede: optioneel, eerst een stuk uit de foto knippen (bv. 'c_crop,w_0.5,h_0.75,x_0.38,y_0.17/').
+const cl = (pad, breedte = 1600, uitsnede = '') =>
+  `https://res.cloudinary.com/devasysdf/image/upload/${uitsnede}w_${breedte},q_auto,f_auto/${pad}`;
 // Dezelfde foto in een paar breedtes, zodat een telefoon geen foto van 2000 pixels laadt.
 const srcSet = (pad, breedtes) => breedtes.map((b) => `${cl(pad, b)} ${b}w`).join(', ');
 
@@ -43,7 +44,7 @@ export const dj = {
   genres: ['Drum & bass', 'Garage', 'Commercieel'],
   kenmerken: ['Energy', 'Vibes', 'Allrounder'],
   bio: [
-    'Winnaar van de Zomerbar Chiro DJ-contest 2026 en finalist van Roozekes DnB. Of het nu een fuif, een bar of een contest is: de dansvloer blijft vol.',
+    'Winnaar van de Zomerbar Chiro HK DJ-contest 2026 en finalist van Roozekes DnB. Of het nu een fuif, een bar of een contest is: de dansvloer blijft vol.',
   ],
 };
 
@@ -77,17 +78,28 @@ export const ervaring = ervaringData.filter((e) => e.titel);
 // Foto's: het pad op Cloudinary (alles na /upload/), de eerste twee staan groot.
 export const fotos = fotosData.filter((f) => f.pad).map((f) => ({src: cl(f.pad), klein: cl(f.pad, 640), srcSet: srcSet(f.pad, [640, 1000, 1600]), alt: f.alt}));
 
+// De vaste foto in elke letter van het grote logo: E, W, O, W, O (paden op Cloudinary, zoals in fotos.json).
+export const letterFotos = [
+  // Bijgesneden, zodat het gezicht in het middelste streepje van de E valt.
+  cl('v1783340354/11_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_yiren0.jpg', 640, 'c_crop,w_0.5,h_0.75,x_0.38,y_0.17/'),
+  cl('v1783340355/JqwQiMGD_gz0off.jpg', 640),
+  cl('v1783339437/2_Zomerbar2026_ChiroHK_Z_Copyright2026Mauro_Smismans_mc1ugy.jpg', 640),
+  cl('v1783340364/ODZ7RdLi_srdvkb.jpg', 640),
+  cl('v1783340356/E0-2IFvN_prxpgp.jpg', 640),
+];
+
 // Achter de decks: je materiaal. Leeg = de sectie staat niet op de site.
 export const setup = setupData.filter((s) => s.onderdeel && s.model);
 
 export const boekingen = {
   email: 'ewowo@outlook.be',
-  tekst: 'Voor fuiven, bars, feesten en evenementen. Fee op aanvraag: stuur een mailtje met datum, locatie en soort event.',
+  // Opent meteen een gesprek met je op Instagram.
+  instagramDm: 'https://ig.me/m/_ewowo_',
+  tekst: 'Voor fuiven, bars, feesten en evenementen. Fee op aanvraag: stuur een mailtje of een DM met datum, locatie en soort event.',
 };
 
 // Laat een url leeg om die social weg te laten.
 export const socials = [
   {naam: 'Instagram', handle: '@_ewowo_', url: 'https://www.instagram.com/_ewowo_/'},
   {naam: 'SoundCloud', handle: 'DJ ewowo', url: soundcloud},
-  {naam: 'DJ Collectief', handle: 'djcollectief.be', url: 'https://djcollectief.be/'},
 ];

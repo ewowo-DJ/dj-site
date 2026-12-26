@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EWOWO · DJ</title>
     <meta name="description" content="EWOWO is een Belgische DJ voor drum & bass, garage en commerciële bangers. Boek EWOWO voor je fuif, bar of feest." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="canonical" href="https://djcollectief.be/dj-site/" />
     <!-- Voor Google: wie EWOWO is, in een vorm die zoekmachines lezen. -->
@@ -14,7 +17,7 @@
   "@type": "MusicGroup",
   "name": "EWOWO",
   "alternateName": "Ewoud Van Biesen",
-  "description": "Belgische DJ voor drum & bass, garage en commerciële bangers. Winnaar van de Zomerbar Chiro DJ-contest 2026.",
+  "description": "Belgische DJ voor drum & bass, garage en commerciële bangers. Winnaar van de Zomerbar Chiro HK DJ-contest 2026.",
   "genre": [
     "Drum & bass",
     "Garage",
@@ -29,7 +32,7 @@
     "https://soundcloud.com/user-390911959",
     "https://djcollectief.be/"
   ],
-  "award": "Winnaar Zomerbar Chiro DJ-contest 2026"
+  "award": "Winnaar Zomerbar Chiro HK DJ-contest 2026"
 }
     </script>
     <style>
@@ -99,6 +102,12 @@
       }
       .js-scroll .pop { opacity: 0; scale: 0.4; transition: opacity 900ms var(--ease-entrance), scale 900ms var(--ease-entrance); }
       .js-scroll .pop.in { opacity: 1; scale: 1; }
+      /* Het logo als fotomasker (src/LogoMasker.jsx): witte letters, de letter onder de muis toont zijn foto. */
+      .letter-lijn { fill: none; stroke: white; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+      .letter-streep { stroke-width: 19; }
+      .letter-foto { opacity: 0; scale: 1.25; transform-box: fill-box; transform-origin: center; transition: opacity var(--duration-medium) var(--ease-move), scale 900ms var(--ease-entrance); }
+      @media (hover: hover) { .letter:hover .letter-foto { opacity: 1; scale: 1; } }
+      @media (prefers-reduced-motion: reduce) { .letter-foto { transition: none; scale: none; } }
       /* Sectieovergangen: de nav glijdt naar de sectie, en de kop waar je landt krijgt een korte RGB-glitch. */
       @keyframes ewowo-aankomst {
         0% { opacity: 0; translate: -0.5rem 0; }
