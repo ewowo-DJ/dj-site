@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 173" width="364" height="173" fill="none" stroke="#fff" stroke-linecap="round">
+<title>404</title>
+<g stroke-width="30">
+<path transform="translate(0)" d="M24 18.7V54M24 92H60M96 18.7V131.5"/>
+<path transform="translate(120)" d="M24 48V102M54 19.1H70M100 48V102M54 131.2H70"/>
+<path transform="translate(244)" d="M24 18.7V54M24 92H60M96 18.7V131.5"/>
+</g>
+<g stroke-width="19">
+<path d="M10.5 163.1H109.5"/>
+<path d="M130.5 163.1H233.5"/>
+<path d="M254.5 163.1H353.5"/>
+</g>
+</svg>

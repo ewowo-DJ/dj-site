@@ -94,6 +94,28 @@ content:
         label: Wat staat er op de foto
         type: string
         required: true
+  - name: back2back
+    label: Back2back
+    type: file
+    path: src/data/back2back.json
+    list: true
+    fields:
+      - name: naam
+        label: Naam van de dj
+        type: string
+        required: true
+      - name: logo
+        label: Logo, bv. logo/jibbe-logo-wit.svg (mag leeg, dan komt de naam in tekst)
+        type: string
+      - name: instagram
+        label: Instagram-naam (mag leeg)
+        type: string
+      - name: foto
+        label: Cloudinary-pad van een foto (mag leeg)
+        type: string
+      - name: notitie
+        label: Bv. genre of waar jullie samen draaiden (mag leeg)
+        type: string
   - name: setup
     label: Achter de decks
     type: file

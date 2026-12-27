@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 173" width="568" height="173" fill="none" stroke="#fff" stroke-linecap="round">
+<title>JIBBE</title>
+<g stroke-width="30">
+<path transform="translate(0)" d="M92 18.7V94M24 98L56 130"/>
+<path transform="translate(116)" d="M25 18.7V131.5"/>
+<path transform="translate(166)" d="M23.5 18.7V131.5M64 19.1H74M106 41V53M64 75.2H74M106 97V109M64 131.2H74"/>
+<path transform="translate(296)" d="M23.5 18.7V131.5M64 19.1H74M106 41V53M64 75.2H74M106 97V109M64 131.2H74"/>
+<path transform="translate(426)" d="M23.5 18.7V131.5M92.2 19.1H118.5M64.1 75.2H90.3M92.2 131.2H118.5"/>
+</g>
+<g stroke-width="19">
+<path d="M10.5 163.1H105.5"/>
+<path d="M126.5 163.1H155.5"/>
+<path d="M176.5 163.1H285.5"/>
+<path d="M306.5 163.1H415.5"/>
+<path d="M436.5 163.1H557.5"/>
+</g>
+</svg>

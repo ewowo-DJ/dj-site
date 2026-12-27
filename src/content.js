@@ -7,6 +7,7 @@ import tiktokData from './data/tiktok.json';
 import optredensData from './data/optredens.json';
 import ervaringData from './data/ervaring.json';
 import fotosData from './data/fotos.json';
+import back2backData from './data/back2back.json';
 import setupData from './data/setup.json';
 
 // Foto's staan op je Cloudinary-account (dezelfde als op djcollectief.be).
@@ -87,6 +88,12 @@ export const letterFotos = [
   cl('v1783340364/ODZ7RdLi_srdvkb.jpg', 640),
   cl('v1783340356/E0-2IFvN_prxpgp.jpg', 640),
 ];
+
+// Back2back: dj's waarmee je samen draait. Leeg = de sectie staat niet op de site.
+// logo (bestand in public/), instagram (zonder @), foto (pad op Cloudinary) en notitie mogen leeg blijven.
+export const back2back = back2backData
+  .filter((d) => d.naam)
+  .map((d) => ({...d, link: d.instagram ? `https://www.instagram.com/${d.instagram.replace(/^@/, '')}/` : '', handle: d.instagram ? `@${d.instagram.replace(/^@/, '')}` : '', foto: d.foto ? cl(d.foto, 640) : ''}));
 
 // Achter de decks: je materiaal. Leeg = de sectie staat niet op de site.
 export const setup = setupData.filter((s) => s.onderdeel && s.model);

@@ -9,6 +9,19 @@
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <!-- De preview als iemand de link deelt (WhatsApp, Instagram, Messenger). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EWOWO" />
+    <meta property="og:locale" content="nl_BE" />
+    <meta property="og:url" content="https://djcollectief.be/dj-site/" />
+    <meta property="og:title" content="EWOWO, Belgische DJ" />
+    <meta property="og:description" content="Drum &amp; bass, house, garage en commerciële bangers. Boek EWOWO voor je fuif, bar of feest." />
+    <meta property="og:image" content="https://djcollectief.be/dj-site/deel.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EWOWO achter de decks in paars licht, met het logo eronder" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://djcollectief.be/dj-site/" />
     <!-- Voor Google: wie EWOWO is, in een vorm die zoekmachines lezen. -->
     <script type="application/ld+json">
@@ -52,6 +65,12 @@
       .tile:disabled { cursor: not-allowed; opacity: 0.5; }
       @media (prefers-reduced-motion: reduce) { .tile:active { translate: none; } }
       @media (max-width: 40rem) { .nav-link { display: none; } }
+      @media (min-width: 40.01rem) { .nav-menu, .boek-zweef { display: none; } }
+      /* De zwevende boekknop op een gsm (src/Onderbalk.jsx). */
+      .boek-zweef { visibility: hidden; opacity: 0; translate: 0 1rem; transition: opacity var(--duration-medium) var(--ease-move), translate var(--duration-medium) var(--ease-move), visibility var(--duration-medium); }
+      .boek-zweef.toon { visibility: visible; opacity: 1; translate: 0 0; }
+      .boek-zweef.toon > * { pointer-events: auto; }
+      @media (prefers-reduced-motion: reduce) { .boek-zweef { transition: none; } }
 
       /* Beweging. Alleen transform en opacity; zonder scroll-timeline-ondersteuning of met reduced motion staat alles gewoon stil en zichtbaar. */
       /* Hover: foto's komen naar je toe met de harde acid-schaduw, het logo in de nav splitst verder. */
@@ -91,8 +110,8 @@
       @keyframes ewowo-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
       @media (prefers-reduced-motion: no-preference) {
         .grow-in { animation: ewowo-grow 800ms var(--ease-entrance) both; }
-        .grow-in:nth-child(2) { animation-delay: 140ms; }
-        .grow-in:nth-child(3) { animation-delay: 280ms; }
+        .grow-in:nth-child(2) { animation-delay: 600ms; }
+        .grow-in:nth-child(3) { animation-delay: 740ms; }
         .strip { animation: ewowo-loop 70s linear infinite; }
         .strip:hover, .strip:focus-within { animation-play-state: paused; }
       }
@@ -104,6 +123,8 @@
       .js-scroll .pop { opacity: 0; scale: 0.4; transition: opacity 900ms var(--ease-entrance), scale 900ms var(--ease-entrance); }
       .js-scroll .pop.in { opacity: 1; scale: 1; }
       /* Het logo als fotomasker (src/LogoMasker.jsx): witte letters, de letter onder de muis toont zijn foto. */
+      @keyframes ewowo-letter { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
+      @media (prefers-reduced-motion: no-preference) { .letter { animation: ewowo-letter 600ms var(--ease-entrance) both; animation-delay: calc(var(--i) * 130ms); } }
       .letter-lijn { fill: none; stroke: white; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
       .letter-streep { stroke-width: 19; }
       .letter-foto { opacity: 0; scale: 1.25; transform-box: fill-box; transform-origin: center; transition: opacity var(--duration-medium) var(--ease-move), scale 900ms var(--ease-entrance); }

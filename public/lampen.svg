@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="3000" viewBox="0 0 2000 3000">
+  <!-- De vijf lampen op de hero-foto (2000 x 3000), elk een gloed die traag en om beurten opkomt. -->
+  <defs>
+    <radialGradient id="b"><stop offset="0" stop-color="#7fd4ff"/><stop offset=".35" stop-color="#1f7bff" stop-opacity=".55"/><stop offset="1" stop-color="#0a2cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="r"><stop offset="0" stop-color="#ffb0ff"/><stop offset=".35" stop-color="#e01fff" stop-opacity=".55"/><stop offset="1" stop-color="#8a00ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    circle{opacity:0;animation:p 3.2s ease-in-out infinite}
+    circle:nth-of-type(2){animation-delay:.4s}circle:nth-of-type(3){animation-delay:.8s}circle:nth-of-type(4){animation-delay:1.2s}circle:nth-of-type(5){animation-delay:1.6s}
+    @keyframes p{0%,100%{opacity:.05}50%{opacity:.9}}
+    @media (prefers-reduced-motion:reduce){circle{animation:none}}
+  </style>
+  <circle cx="117" cy="1392" r="190" fill="url(#b)"/><circle cx="308" cy="1405" r="190" fill="url(#r)"/><circle cx="502" cy="1403" r="190" fill="url(#r)"/><circle cx="663" cy="1423" r="190" fill="url(#b)"/><circle cx="1925" cy="1450" r="230" fill="url(#b)"/>
+</svg>

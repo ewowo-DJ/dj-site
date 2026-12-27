@@ -7,4 +7,6 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   server: {port: 5173},
+  // Twee pagina's: de site zelf en de Instagram-sjablonen.
+  build: {rolldownOptions: {input: ['index.html', 'sjablonen.html']}},
 });

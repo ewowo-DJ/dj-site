@@ -4,6 +4,8 @@ import {startMuziekLuisteraar} from './muziek';
 import {VStack, HStack, Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
+import {IconButton} from '@astryxdesign/core/IconButton';
+import {Icon} from '@astryxdesign/core/Icon';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Grid} from '@astryxdesign/core/Grid';
 import {List, ListItem} from '@astryxdesign/core/List';
@@ -12,9 +14,12 @@ import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Section} from '@astryxdesign/core/Section';
 // De lightbox laadt pas als iemand een foto opent.
 const Lightbox = lazy(() => import('@astryxdesign/core/Lightbox').then((m) => ({default: m.Lightbox})));
+// Het gsm-menu ook, pas bij de eerste keer openen.
+const MobileNav = lazy(() => import('@astryxdesign/core/MobileNav').then((m) => ({default: m.MobileNav})));
 import Mengpaneel from './Mengpaneel';
 import LogoMasker from './LogoMasker';
-import {dj, logo, mixes, soundcloudProfiel, instagram, tiktok, setup, optredens, ervaring, fotos, letterFotos, fotograaf, boekingen, socials} from './content';
+import Onderbalk from './Onderbalk';
+import {dj, logo, mixes, soundcloudProfiel, instagram, tiktok, setup, optredens, ervaring, fotos, letterFotos, back2back, fotograaf, boekingen, socials} from './content';
 
 const fill = {width: '100%', height: '100%', objectFit: 'cover', display: 'block'};
 const frame = {borderRadius: 'var(--radius-page)', overflow: 'hidden', border: '2px solid var(--color-border)'};
@@ -63,6 +68,8 @@ const navItems = [
 ];
 
 function Nav() {
+  const [open, setOpen] = useState(false);
+  const [geladen, setGeladen] = useState(false);
   return (
     <HStack gap={3} justify="between" align="center" wrap="wrap" paddingBlock={3} style={container}>
       <a href="#top" className="logo-link" aria-label={`${dj.naam}, naar boven`}>
@@ -73,7 +80,26 @@ function Nav() {
           <Button key={href} label={label} variant="ghost" size="sm" href={href} className="nav-link" />
         ))}
         <Button label="Boek EWOWO" variant="primary" size="sm" href="#boekingen" />
+        {/* Op een gsm: dezelfde links in een uitschuifmenu. */}
+        <HStack className="nav-menu">
+          <IconButton label="Open het menu" variant="ghost" icon={<Icon icon="menu" />} onClick={() => {
+              setGeladen(true);
+              setOpen(true);
+            }}
+          />
+        </HStack>
       </HStack>
+      {geladen ? (
+        <Suspense fallback={null}>
+          <MobileNav isOpen={open} onOpenChange={setOpen} side="end" label="Menu" header={<img src={logo.src} alt={logo.alt} style={navLogo} width={120} height={28} />}>
+            <VStack gap={2} paddingBlock={4}>
+              {[...navItems, ['Instagram', '#instagram'], ['Boekingen', '#boekingen']].map(([label, href]) => (
+                <Button key={href} label={label} variant="ghost" size="lg" href={href} onClick={() => setOpen(false)} />
+              ))}
+            </VStack>
+          </MobileNav>
+        </Suspense>
+      ) : null}
     </HStack>
   );
 }
@@ -91,9 +117,16 @@ function Hero() {
           className="hero-photo"
           style={{...fill, ...stack, minHeight: 0, objectPosition: dj.heroFoto.positie}}
         />
+        {/* De gloed op de lampen: even groot als de foto en op dezelfde manier bijgesneden, dus altijd op zijn plaats. */}
+        <img
+          src={`${import.meta.env.BASE_URL}lampen.svg`}
+          alt=""
+          className="hero-photo"
+          style={{...fill, ...stack, minHeight: 0, objectPosition: dj.heroFoto.positie, mixBlendMode: 'screen'}}
+        />
         <VStack gap={5} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={8} style={heroScrim}>
           <VStack gap={4} style={container} className="hero-tekst">
-            <Heading level={1} style={heroLogo} className="grow-in">
+            <Heading level={1} style={heroLogo}>
               <LogoMasker fotos={letterFotos} alt={logo.alt} style={logoSplit} />
             </Heading>
             <Text type="large" textWrap="balance" className="grow-in">
@@ -298,59 +331,107 @@ function Agenda() {
     .filter((o) => o.datum >= vandaag)
     .sort((a, b) => a.datum.localeCompare(b.datum));
 
+  const gepland = (
+    <VStack key="gepland" gap={2}>
+      <Heading level={3}>Komende optredens</Heading>
+      {komend.length > 0 ? (
+        <List hasDividers edge="flush">
+          {komend.map((o) => (
+            <ListItem
+              key={`${o.datum}-${o.locatie}`}
+              label={`${o.locatie}, ${o.stad}`}
+              description={formatDatum(o.datum)}
+              href={o.ticketUrl || undefined}
+              target={o.ticketUrl ? '_blank' : undefined}
+              rel={o.ticketUrl ? 'noopener noreferrer' : undefined}
+              endContent={o.ticketUrl ? <Text color="accent">Tickets</Text> : undefined}
+            />
+          ))}
+        </List>
+      ) : (
+        <VStack gap={4}>
+          <Text color="secondary">Nog niets gepland. Jouw fuif, bar of feest kan de volgende op het lijstje zijn.</Text>
+          <HStack>
+            <Button label="Zet jouw feest op het lijstje" variant="primary" href="#boekingen" />
+          </HStack>
+        </VStack>
+      )}
+    </VStack>
+  );
+  const gedaan = (
+    <VStack key="gedaan" gap={2}>
+      <Heading level={3}>Ervaring</Heading>
+      <List hasDividers edge="flush" density="spacious" onMouseLeave={() => setHover(null)}>
+        {ervaring.map((e, i) => (
+          <ListItem
+            key={`${e.jaar}-${e.titel}`}
+            isSelected={hover === i}
+            onMouseEnter={() => setHover(i)}
+            startContent={<Text type="figure">{String(e.jaar)}</Text>}
+            label={
+              <Text size="xl" weight="bold">
+                {e.titel}
+              </Text>
+            }
+            endContent={
+              e.notitie ? (
+                <Badge label={e.notitie} variant={e.notitie === 'Winnaar' ? 'yellow' : 'neutral'} />
+              ) : undefined
+            }
+          />
+        ))}
+      </List>
+    </VStack>
+  );
+
   return (
     <VStack gap={6} className="reveal">
       <Heading level={2} id="agenda">
         Agenda
       </Heading>
+      {/* Is er niets gepland, dan komt je ervaring eerst. */}
+      {komend.length > 0 ? [gepland, gedaan] : [gedaan, gepland]}
+    </VStack>
+  );
+}
+
+// Back2back: de dj's waarmee je samen draait. Staat pas op de site als src/data/back2back.json gevuld is.
+function Back2back() {
+  if (back2back.length === 0) return null;
+  return (
+    <VStack gap={5} className="reveal">
       <VStack gap={2}>
-        <Heading level={3}>Komende optredens</Heading>
-        {komend.length > 0 ? (
-          <List hasDividers edge="flush">
-            {komend.map((o) => (
-              <ListItem
-                key={`${o.datum}-${o.locatie}`}
-                label={`${o.locatie}, ${o.stad}`}
-                description={formatDatum(o.datum)}
-                href={o.ticketUrl || undefined}
-                target={o.ticketUrl ? '_blank' : undefined}
-                rel={o.ticketUrl ? 'noopener noreferrer' : undefined}
-                endContent={o.ticketUrl ? <Text color="accent">Tickets</Text> : undefined}
-              />
-            ))}
-          </List>
-        ) : (
-          <VStack gap={4}>
-            <Text color="secondary">Nog niets gepland. Jouw fuif, bar of feest kan de volgende op het lijstje zijn.</Text>
-            <HStack>
-              <Button label="Zet jouw feest op het lijstje" variant="primary" href="#boekingen" />
-            </HStack>
+        <Heading level={2} id="back2back">
+          Back2back
+        </Heading>
+        <Text type="large" color="secondary">
+          {back2back.length === 1 ? 'Met deze dj deel ik de decks.' : "Met deze dj's deel ik de decks."}
+        </Text>
+      </VStack>
+      <Grid columns={{minWidth: 240, max: 3}} gap={6}>
+        {back2back.map((d) => (
+          <VStack key={d.naam} gap={3}>
+            {d.foto ? (
+              <AspectRatio ratio={1} style={frame}>
+                <img src={d.foto} alt={d.naam} style={fill} loading="lazy" decoding="async" />
+              </AspectRatio>
+            ) : null}
+            {d.logo ? (
+              <img src={d.logo} alt={d.naam} style={{display: 'block', width: '100%', aspectRatio: '568 / 173', objectFit: 'contain', objectPosition: 'left'}} />
+            ) : (
+              <Text type="display-3" maxLines={2}>
+                {d.naam}
+              </Text>
+            )}
+            {d.notitie ? <Text color="secondary">{d.notitie}</Text> : null}
+            {d.link ? (
+              <Link href={d.link} isExternalLink>
+                {d.handle}
+              </Link>
+            ) : null}
           </VStack>
-        )}
-      </VStack>
-      <VStack gap={2}>
-        <Heading level={3}>Ervaring</Heading>
-        <List hasDividers edge="flush" density="spacious" onMouseLeave={() => setHover(null)}>
-          {ervaring.map((e, i) => (
-            <ListItem
-              key={`${e.jaar}-${e.titel}`}
-              isSelected={hover === i}
-              onMouseEnter={() => setHover(i)}
-              startContent={<Text type="figure">{String(e.jaar)}</Text>}
-              label={
-                <Text size="xl" weight="bold">
-                  {e.titel}
-                </Text>
-              }
-              endContent={
-                e.notitie ? (
-                  <Badge label={e.notitie} variant={e.notitie === 'Winnaar' ? 'yellow' : 'neutral'} />
-                ) : undefined
-              }
-            />
-          ))}
-        </List>
-      </VStack>
+        ))}
+      </Grid>
     </VStack>
   );
 }
@@ -487,6 +568,7 @@ export default function App() {
               <OverMij />
               <AchterDeDecks />
               <Agenda />
+              <Back2back />
               <Fotos />
               <Instagram />
               <TikTok />
@@ -494,6 +576,7 @@ export default function App() {
           </VStack>
           <Boekingen />
           <Footer />
+          <Onderbalk />
         </LayoutContent>
       }
     />
